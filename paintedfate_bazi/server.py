@@ -16,6 +16,7 @@ from .classics import (
     explain_bazi_term,
     lookup_tiaohou,
 )
+from .topics import compare_topics, search_topics
 from .engine import pinyin, _ten_god
 
 mcp = FastMCP("Painted Fate BaZi")
@@ -128,6 +129,8 @@ mcp.tool()(read_chapter)
 mcp.tool()(compare_classics)
 mcp.tool()(explain_bazi_term)
 mcp.tool()(lookup_tiaohou)
+mcp.tool()(search_topics)
+mcp.tool()(compare_topics)
 mcp.tool()(find_chart_references)
 mcp.tool()(read_passage)
 mcp.tool()(list_classics)

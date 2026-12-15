@@ -77,6 +77,8 @@ class TestMCP(unittest.IsolatedAsyncioTestCase):
                 ),
                 "compare_classics": ({"query": "月令"}, "滴天髓"),
                 "explain_bazi_term": ({"term": "偏官"}, "Seven Killings"),
+                "search_topics": ({"query": "seasonal strength"}, "zpzq:06:2"),
+                "compare_topics": ({"query": "七煞"}, "yhzp:15:1"),
                 "lookup_tiaohou": ({"day_stem": "癸", "month_branch": "辰"}, "谷雨后"),
                 "read_chapter": ({"chapter": 17}, "月令論"),
             }
@@ -86,4 +88,4 @@ class TestMCP(unittest.IsolatedAsyncioTestCase):
             for name, (args, expected) in calls.items():
                 output = await client.call_tool(name, args)
                 self.assertFalse(output.isError)
-                self.assertIn(expected, output.content[0].text)
+                self.assertIn(expected, "\n".join(part.text for part in output.content))

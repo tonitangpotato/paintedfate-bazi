@@ -1,5 +1,6 @@
 """Local BaZi calculations and source-linked classical texts."""
 
+from .topics import compare_topics, search_topics
 from .engine import Chart, ChartError, chart_from_pillars, compute_chart, pinyin
 from .classics import (
     search_classics,
@@ -26,4 +27,6 @@ __all__ = [
     "compare_classics",
     "explain_bazi_term",
     "lookup_tiaohou",
+    "search_topics",
+    "compare_topics",
 ]
