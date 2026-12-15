@@ -2,20 +2,20 @@
 
 <!-- mcp-name: io.github.tonitangpotato/paintedfate-bazi -->
 
-An offline Chinese Four Pillars calculator, a five-book Chinese classics index, and a local MCP server with eight tools. Python 3.11+.
+An offline Chinese Four Pillars calculator, a five-book Chinese classics index, and a local MCP server with nine tools. Python 3.11+.
 
 [Try the ink landscape chart](https://paintedfate.com/) · [Explore all 60 day pillars](https://paintedfate.com/day-pillar) · [Check seven boundary cases](https://paintedfate.com/bazi-calculator-test-cases)
 
 ## Quick start
 
-With [uv](https://docs.astral.sh/uv/) and Git installed, add this entry to your MCP client. It runs the tested 0.2.0 source revision directly from GitHub. The first launch downloads dependencies.
+With [uv](https://docs.astral.sh/uv/) and Git installed, add this entry to your MCP client. It runs the tested 0.3.0 source revision directly from GitHub. The first launch downloads dependencies.
 
 ```json
 {
   "mcpServers": {
     "paintedfate-bazi": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@febe91ae808a0959cd466b74274a546137e2a089", "paintedfate-bazi"]
+      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@cf0e70242ee1b60c104e96f868962925487600f3", "paintedfate-bazi"]
     }
   }
 }
@@ -66,6 +66,7 @@ Set the command to the installed executable in your virtual environment. No serv
 | read_passage | {"locator":"zpzq:08:1"} | Resolve a hit to the paragraph in this dataset |
 | compare_classics | {"query":"月令","per_book":1} | Evidence grouped by book, including empty matches |
 | find_chart_references | {"day_stem":"乙","month_branch":"申"} | Seasonal reading guide for 三秋乙木 in 穷通宝鉴 |
+| explain_bazi_term | {"term":"偏官","day_stem":"乙"} | Bilingual Ten Gods explanation, computed example and a related passage from 子平真诠 |
 
 ## Search the corpus
 
