@@ -2,20 +2,20 @@
 
 <!-- mcp-name: io.github.tonitangpotato/paintedfate-bazi -->
 
-An offline Chinese Four Pillars calculator, a five-book Chinese classics index, and a local MCP server with ten tools. Python 3.11+.
+An offline Chinese Four Pillars calculator, a five-book Chinese classics index, and a local MCP server with twelve tools. Python 3.11+.
 
 [Try the ink landscape chart](https://paintedfate.com/) · [Explore all 60 day pillars](https://paintedfate.com/day-pillar) · [Check seven boundary cases](https://paintedfate.com/bazi-calculator-test-cases)
 
 ## Quick start
 
-With [uv](https://docs.astral.sh/uv/) and Git installed, add this entry to your MCP client. It runs the tested 0.4.0 source revision directly from GitHub. The first launch downloads dependencies.
+With [uv](https://docs.astral.sh/uv/) and Git installed, add this entry to your MCP client. It runs the tested 0.5.0 source revision directly from GitHub. The first launch downloads dependencies.
 
 ```json
 {
   "mcpServers": {
     "paintedfate-bazi": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@75802bcbb3a50ac74c88c5aadb07af5971331226", "paintedfate-bazi"]
+      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@e161a608b32c00eab052e2078c07118b0063708a", "paintedfate-bazi"]
     }
   }
 }
@@ -68,6 +68,26 @@ Set the command to the installed executable in your virtual environment. No serv
 | find_chart_references | {"day_stem":"乙","month_branch":"申"} | Seasonal reading guide for 三秋乙木 in 穷通宝鉴 |
 | explain_bazi_term | {"term":"偏官","day_stem":"乙"} | Bilingual Ten Gods explanation, computed example and a related passage from 子平真诠 |
 | lookup_tiaohou | {"day_stem":"癸","month_branch":"辰"} | Original monthly passage with solar-term conditions, edition, locator and scope |
+| search_topics | {"query":"Seven Killings"} | Retrieve Chinese passages for recognized concepts and aliases |
+| compare_topics | {"query":"伤官见官"} | Compare a general warning with a climate exception using bilingual notes and original passages |
+
+## Compare the classics
+
+[Read the eight comparisons](https://paintedfate.com/static/classics.html?lang=en#topics) or query them locally.
+
+```python
+from paintedfate_bazi import compare_topics, search_topics
+
+for hit in search_topics("How does seasonal strength work?"):
+    print(hit["locator"], hit["excerpt"])
+comparison = compare_topics("偏官")
+if comparison["status"] == "matched":
+    print(comparison["editorial_en"])
+    for passage in comparison["passages"]:
+        print(passage["book"], passage["locator"], passage["text"])
+```
+
+The local concept index covers month command, strength, Seven Killings, useful god, climate, Hurting Officer meeting Officer, Eating God generating Wealth, and following patterns. These are curated topic notes, independent of personal charts. Multiple or unknown topics yield no commentary. Use `search_classics` for literal search. No embedding service or API key is required.
 
 ## Read a seasonal passage
 
@@ -113,6 +133,8 @@ Book IDs are dts, qtbj, yhzp, smth and zpzq. You can also supply the Chinese tit
 本地计算四柱、日主、藏干、十神、五行、纳音和大运，可独立使用 Python，也可通过 MCP 查询。出生地用 IANA 时区，东经为正。提供经度后按真太阳时取日、时柱，年、月柱按节气交接瞬间计算。默认子初换日，可切换到午夜换日。时辰不详时只排三柱，临近交节请留意不确定性。
 
 [按日干、月支查《穷通宝鉴》](https://paintedfate.com/static/classics.html?lang=zh#qtbj)，也可以离线调用 `lookup_tiaohou("癸", "辰")`。以节气月为准。原文在清明后和谷雨后分别论述，查询保留两种说法。遇到合论、特定条件、仅有季节总论或缺文时，结果会标明范围。
+
+[跨书对读](https://paintedfate.com/static/classics.html?lang=zh#topics)收录月令、旺衰、七杀、用神、调候、伤官见官、食神生财、从格八个主题。用 `search_topics` 按概念和异名检索，用 `compare_topics` 查看编者按与各书原文。未识别或同时识别出多个主题时，对读接口不附编者按。
 
 首批索引包含《滴天髓》42 篇、《穷通宝鉴》45 节、《渊海子平》73 节、《三命通会》四库本 12 卷与《子平真诠》47 章原文选段，共 10,101 个可定位段落。各书未逐字校勘，收录范围详见[底本清单](SOURCES.md)。古籍检索支持简繁体，返回原文、篇号与出处。可在[浮生命书](https://paintedfate.com/)查看水墨命盘，也可浏览[六十日柱图鉴](https://paintedfate.com/day-pillar?lang=zh)。
 
