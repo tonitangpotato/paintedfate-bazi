@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tonitangpotato/paintedfate-bazi",
+  "title": "Painted Fate BaZi",
+  "description": "Local Four Pillars calculations and searchable Chinese classical texts with citations.",
+  "repository": {
+    "url": "https://github.com/tonitangpotato/paintedfate-bazi",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "paintedfate-bazi",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

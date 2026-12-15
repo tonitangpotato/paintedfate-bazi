@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paintedfate-bazi"
+version = "0.1.0"
+description = "Offline BaZi Four Pillars engine, Chinese classics search and MCP server"
+readme = "README.md"
+license = "Apache-2.0 AND CC-BY-SA-4.0"
+license-files = ["LICENSE","NOTICE","SOURCES.md"]
+requires-python = ">=3.11"
+keywords = ["bazi", "mcp", "four-pillars", "chinese-calendar", "八字", "滴天髓"]
+dependencies = ["lunar-python==1.4.8", "opencc-python-reimplemented==0.1.7", "mcp>=1.12,<2", "tzdata>=2024.1", "pydantic>=2.7,<3"]
+
+[project.urls]
+Homepage = "https://paintedfate.com/"
+Repository = "https://github.com/tonitangpotato/paintedfate-bazi"
+"Test cases" = "https://paintedfate.com/bazi-calculator-test-cases"
+
+[project.scripts]
+paintedfate-bazi = "paintedfate_bazi.server:main"
+
+[tool.setuptools]
+packages = ["paintedfate_bazi"]
+
+[tool.setuptools.package-data]
+paintedfate_bazi = ["ditiansui.json"]

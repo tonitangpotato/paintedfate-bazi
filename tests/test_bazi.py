@@ -1,0 +1,80 @@
+import unittest
+import sys
+from datetime import date
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+from paintedfate_bazi import compute_chart, read_chapter, search_classics
+from paintedfate_bazi.server import calculate_bazi, analyze_pillars
+
+
+def names(result):
+    return " ".join(item["ganzhi"] for item in result["pillars"])
+
+
+class TestCalendar(unittest.TestCase):
+    def test_published_examples(self):
+        for day, clock, zone, lon, expected in [
+            ("2024-02-04", "16:30", "Asia/Shanghai", 121.47, "甲辰 丙寅 戊戌 庚申"),
+            ("2024-02-04", "03:35", "America/New_York", -74, "甲辰 丙寅 戊戌 甲寅"),
+            ("1996-02-10", "12:00", "Asia/Shanghai", 116.4, "丙子 庚寅 丁丑 丙午"),
+            ("1990-06-15", "08:30", "Etc/GMT-8", 75.99, "庚午 壬午 辛亥 辛卯"),
+            ("1988-04-03", "01:30", "America/New_York", -74, "戊辰 乙卯 戊子 癸丑"),
+            ("1988-07-01", "07:30", "Asia/Shanghai", 116.4, "戊辰 戊午 丁巳 癸卯"),
+            ("2000-03-15", "23:30", "Asia/Shanghai", 116.4, "庚辰 己卯 癸酉 壬子"),
+        ]:
+            with self.subTest(day=day, zone=zone):
+                result = calculate_bazi(day, zone, clock, lon)
+                self.assertEqual(names(result), expected)
+                self.assertNotIn("birth", result)
+                self.assertEqual(names(analyze_pillars(expected.split())), expected)
+
+    def test_clock_changes(self):
+        with self.assertRaises(ValueError):
+            calculate_bazi("2024-03-10", "America/New_York", "02:30")
+        repeated = ("2024-11-03", "America/New_York", "01:30")
+        with self.assertRaises(ValueError):
+            calculate_bazi(*repeated)
+        self.assertEqual(
+            [calculate_bazi(*repeated, fold=i)["utc_offset_hours"] for i in [0, 1]],
+            [-4, -5],
+        )
+
+    def test_no_hour_and_midnight_school(self):
+        self.assertEqual(len(compute_chart(date(2000, 1, 1)).pillars), 3)
+        result = calculate_bazi(
+            "2000-03-15", "Asia/Shanghai", "23:30", 116.4, late_zi_advances_day=False
+        )
+        self.assertEqual(names(result), "庚辰 己卯 壬申 壬子")
+
+    def test_classics(self):
+        self.assertEqual(search_classics("月令论"), search_classics("月令論"))
+        self.assertEqual(search_classics("月令论")[0]["chapter"], "17")
+        for n in range(1, 43):
+            self.assertTrue(read_chapter(n)["text"])
+        with self.assertRaises(ValueError):
+            read_chapter(43)
+
+
+class TestMCP(unittest.IsolatedAsyncioTestCase):
+    async def test_stdio(self):
+        params = StdioServerParameters(
+            command=sys.executable, args=["-m", "paintedfate_bazi.server"]
+        )
+        async with stdio_client(params) as streams, ClientSession(*streams) as client:
+            await client.initialize()
+            calls = {
+                "calculate_bazi": (
+                    {"birth_date": "1996-02-10", "timezone": "Asia/Shanghai"},
+                    "ding-chou",
+                ),
+                "analyze_pillars": ({"pillars": ["丙子", "庚寅", "丁丑"]}, "ding-chou"),
+                "search_classics": ({"query": "月令论"}, "月令論"),
+                "read_chapter": ({"chapter": 17}, "月令論"),
+            }
+            self.assertEqual(
+                set(calls), {t.name for t in (await client.list_tools()).tools}
+            )
+            for name, (args, expected) in calls.items():
+                output = await client.call_tool(name, args)
+                self.assertFalse(output.isError)
+                self.assertIn(expected, output.content[0].text)
