@@ -79,6 +79,14 @@ class TestMCP(unittest.IsolatedAsyncioTestCase):
                 "explain_bazi_term": ({"term": "偏官"}, "Seven Killings"),
                 "list_bazi_terms": ({}, "Traveling Horse"),
                 "explore_bazi": ({"term": "驿马"}, "smth:03:40"),
+                "find_question_references": (
+                    {
+                        "question": "今年适合跳槽吗？",
+                        "pillars": ["庚午", "戊寅", "壬子"],
+                        "solar_year": 2026,
+                    },
+                    "yhzp:15:1",
+                ),
                 "search_topics": ({"query": "seasonal strength"}, "zpzq:06:2"),
                 "compare_topics": ({"query": "七煞"}, "yhzp:15:1"),
                 "lookup_tiaohou": ({"day_stem": "癸", "month_branch": "辰"}, "谷雨后"),
