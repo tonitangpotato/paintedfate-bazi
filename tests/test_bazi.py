@@ -69,6 +69,13 @@ class TestMCP(unittest.IsolatedAsyncioTestCase):
                 ),
                 "analyze_pillars": ({"pillars": ["丙子", "庚寅", "丁丑"]}, "ding-chou"),
                 "search_classics": ({"query": "月令论"}, "月令論"),
+                "list_classics": ({}, "滴天髓"),
+                "read_passage": ({"locator": "zpzq:08:1"}, "论用神"),
+                "find_chart_references": (
+                    {"day_stem": "乙", "month_branch": "申"},
+                    "三秋乙木",
+                ),
+                "compare_classics": ({"query": "月令"}, "滴天髓"),
                 "read_chapter": ({"chapter": 17}, "月令論"),
             }
             self.assertEqual(

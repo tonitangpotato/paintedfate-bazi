@@ -8,6 +8,12 @@ from pydantic import Field
 from typing import Annotated
 
 from . import compute_chart, chart_from_pillars, read_chapter, search_classics
+from .classics import (
+    list_classics,
+    read_passage,
+    find_chart_references,
+    compare_classics,
+)
 from .engine import pinyin, _ten_god
 
 mcp = FastMCP("Painted Fate BaZi")
@@ -117,6 +123,10 @@ def analyze_pillars(pillars: list[str]) -> dict:
 
 mcp.tool()(search_classics)
 mcp.tool()(read_chapter)
+mcp.tool()(compare_classics)
+mcp.tool()(find_chart_references)
+mcp.tool()(read_passage)
+mcp.tool()(list_classics)
 
 
 def main():

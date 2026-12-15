@@ -1,7 +1,14 @@
 """Local BaZi calculations and source-linked classical texts."""
 
 from .engine import Chart, ChartError, chart_from_pillars, compute_chart, pinyin
-from .classics import search_classics, read_chapter
+from .classics import (
+    search_classics,
+    read_chapter,
+    list_classics,
+    read_passage,
+    find_chart_references,
+    compare_classics,
+)
 
 __all__ = [
     "Chart",
@@ -11,4 +18,8 @@ __all__ = [
     "pinyin",
     "search_classics",
     "read_chapter",
+    "list_classics",
+    "read_passage",
+    "find_chart_references",
+    "compare_classics",
 ]

@@ -1,0 +1,193 @@
+{
+  "dts": {
+    "title": "滴天髓",
+    "edition": "问典选本",
+    "note": "保留旧版篇号，正文和注文未拆分。",
+    "status": "transcription-unverified",
+    "attribution": "Chinese Wikisource contributors · selected and segmented by Painted Fate",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "files": [
+      {
+        "file": "ditiansui.json",
+        "source": "https://zh.wikisource.org/wiki/滴天髓",
+        "revision": "legacy-0.1.0",
+        "sha256": "511169494140a34e4f0b11ac31a2f871455e5bfb3a49c00912fbac8677e7bef0",
+        "count": 42
+      }
+    ]
+  },
+  "qtbj": {
+    "title": "穷通宝鉴",
+    "edition": "维基文库转录",
+    "note": "仅录标题下正文，命例表格未录。",
+    "status": "transcription-unverified",
+    "attribution": "Chinese Wikisource contributors · selected and segmented by Painted Fate",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "files": [
+      {
+        "file": "qtbj.json",
+        "sha256": "0f4b46a14e0ede223b9cd36bccc75db8d1de02c79015c019b47cffff9b6048b4",
+        "count": 45,
+        "page": "窮通寶鑑",
+        "revision": "2294674",
+        "source": "https://zh.wikisource.org/w/index.php?oldid=2294674",
+        "input_sha256": "5a3f2e926d494e8d4cd18e2bc25681d1e872986abec7bd64223e7dfa1dbfe3fb"
+      }
+    ]
+  },
+  "yhzp": {
+    "title": "渊海子平",
+    "edition": "维基文库转录",
+    "note": "来源页标注未完且底本待考，仅录标题下正文。",
+    "status": "transcription-unverified",
+    "attribution": "Chinese Wikisource contributors · selected and segmented by Painted Fate",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "files": [
+      {
+        "file": "yhzp.json",
+        "sha256": "05cdc86203bf5561d7a242a68b8b6a4546fa735cc3ab2736db991726a477fff7",
+        "count": 73,
+        "page": "淵海子平",
+        "revision": "2593607",
+        "source": "https://zh.wikisource.org/w/index.php?oldid=2593607",
+        "input_sha256": "9dca7d91f699d04d6396530519c61e84a266f04327405ab1e4fe34ec33269b48"
+      }
+    ]
+  },
+  "smth": {
+    "title": "三命通会",
+    "edition": "四库全书本",
+    "note": "十二卷按卷编排，〔圖〕处请对照原页，未转录图形和图字。",
+    "status": "transcription-unverified",
+    "attribution": "Chinese Wikisource contributors · selected and segmented by Painted Fate",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "files": [
+      {
+        "file": "smth-01.json",
+        "sha256": "308b7992b7a34b98fc3a8b12cb5bc54b46574b94f1b04b04af771cb0c2150c8d",
+        "count": 1,
+        "page": "三命通會_(四庫全書本)/卷01",
+        "revision": "657365",
+        "source": "https://zh.wikisource.org/w/index.php?oldid=657365",
+        "input_sha256": "e3256b0ba1df3417f4914f32d3e5d8af3bd0083f11d3b438a930dcb851650eda"
+      },
+      {
+        "file": "smth-02.json",
+        "sha256": "1ff9e2c6cf659320e675cf08d9642a54b9fc1084e41289ab0dc9680ec58c917b",
+        "count": 1,
+        "page": "三命通會_(四庫全書本)/卷02",
+        "revision": "761691",
+        "source": "https://zh.wikisource.org/w/index.php?oldid=761691",
+        "input_sha256": "0b85a1007141c0ec7876014392e4921596f1e4adb5e5141d71e1bf32ecfb2ac6"
+      },
+      {
+        "file": "smth-03.json",
+        "sha256": "643b499370a81bd3832fd63eefb89dc087cf0db605701a64e5b0aed078d61782",
+        "count": 1,
+        "page": "三命通會_(四庫全書本)/卷03",
+        "revision": "657369",
+        "source": "https://zh.wikisource.org/w/index.php?oldid=657369",
+        "input_sha256": "52386d0e8b53b11ab9439ee5c5ccd25310a11c1de22684c86f9d6a24f2dfa9b3"
+      },
+      {
+        "file": "smth-04.json",
+        "sha256": "55531664bace039e7728867a5d7d6de4d94668f2bdaf1f8cf27af5da287b2b82",
+        "count": 1,
+        "page": "三命通會_(四庫全書本)/卷04",
+        "revision": "657371",
+        "source": "https://zh.wikisource.org/w/index.php?oldid=657371",
+        "input_sha256": "3e20ea364b95cb3aa0b7e5db2ad4d7e0f2e6c8c6069662786764301755cd8af3"
+      },
+      {
+        "file": "smth-05.json",
+        "sha256": "1b7452cf4c17be4f8652a9d4e8c3f10cbef4531a6700ad06405f6a3b6465658b",
+        "count": 1,
+        "page": "三命通會_(四庫全書本)/卷05",
+        "revision": "2082207",
+        "source": "https://zh.wikisource.org/w/index.php?oldid=2082207",
+        "input_sha256": "947b34ad1bcfe2a642fc4e12f550708ffa8173a262063906fc81448388fa3443"
+      },
+      {
+        "file": "smth-06.json",
+        "sha256": "d4a6a73451e8455585836a1c659b348f28f77d861d4da80651d35550714c1904",
+        "count": 1,
+        "page": "三命通會_(四庫全書本)/卷06",
+        "revision": "657375",
+        "source": "https://zh.wikisource.org/w/index.php?oldid=657375",
+        "input_sha256": "60f3397652c8e2daf59e570daf693ce447c27766ee88da90e98baf61824becf3"
+      },
+      {
+        "file": "smth-07.json",
+        "sha256": "8dfe12c549fbe9924bb4c76e612f30618d2a0a0847fb185761cfe726e37362aa",
+        "count": 1,
+        "page": "三命通會_(四庫全書本)/卷07",
+        "revision": "2082208",
+        "source": "https://zh.wikisource.org/w/index.php?oldid=2082208",
+        "input_sha256": "4b3887458b467cf4df0117a9531e34f4c8d93e9f333016a0d3fb823639f3c5b8"
+      },
+      {
+        "file": "smth-08.json",
+        "sha256": "525029657de1b5537fce8de23f9d584c5396883b55b408013824b8df97f3643e",
+        "count": 1,
+        "page": "三命通會_(四庫全書本)/卷08",
+        "revision": "761697",
+        "source": "https://zh.wikisource.org/w/index.php?oldid=761697",
+        "input_sha256": "400d0d6d85169da716dad85a8847b1c0ae474cc4197f3b18269b54040ada4b25"
+      },
+      {
+        "file": "smth-09.json",
+        "sha256": "060d59c0b47db3d2e5505c3896fa3990edbb84737539fc8e215e788f96121537",
+        "count": 1,
+        "page": "三命通會_(四庫全書本)/卷09",
+        "revision": "761700",
+        "source": "https://zh.wikisource.org/w/index.php?oldid=761700",
+        "input_sha256": "69b0fc43f54ef05abd54b35837ce23a74c5247e746744c3f21492e4b5ec0d5a5"
+      },
+      {
+        "file": "smth-10.json",
+        "sha256": "03bf6c78c64f55e9f29bd0f44025758d94fae438f6fe296fc91febfa2847e5d8",
+        "count": 1,
+        "page": "三命通會_(四庫全書本)/卷10",
+        "revision": "761703",
+        "source": "https://zh.wikisource.org/w/index.php?oldid=761703",
+        "input_sha256": "c5b97f0162ee6080c34f5710cef412946c782e9d1064d565e499a4d07be690ff"
+      },
+      {
+        "file": "smth-11.json",
+        "sha256": "ef8711831763b1363d426f7e1515f7ea7ce465120dd1ad0b21199ad820c99bb7",
+        "count": 1,
+        "page": "三命通會_(四庫全書本)/卷11",
+        "revision": "761705",
+        "source": "https://zh.wikisource.org/w/index.php?oldid=761705",
+        "input_sha256": "8e8df67b7b5c3cf83b158a0960171d41a3013c6bf5f152741b6fc2ab43a2558e"
+      },
+      {
+        "file": "smth-12.json",
+        "sha256": "7d5d2654ba0c41674673f37eb07b258fc80ed205a6b820967d5750b602d50017",
+        "count": 1,
+        "page": "三命通會_(四庫全書本)/卷12",
+        "revision": "761707",
+        "source": "https://zh.wikisource.org/w/index.php?oldid=761707",
+        "input_sha256": "3a8f45392400d27d3f0a11883a71310d8b5337bb66fa445021794ad61e491c27"
+      }
+    ]
+  },
+  "zpzq": {
+    "title": "子平真诠",
+    "edition": "沈氏原文选段",
+    "note": "仅取评注本明确标为原文的段落。未收徐注、序言及只有评注的第48章。",
+    "status": "transcription-unverified",
+    "attribution": "沈孝瞻 · transcription from liangqis/Chinese-minglixue, original passages selected by Painted Fate",
+    "license": "Public domain historical text (upstream declaration)",
+    "files": [
+      {
+        "file": "zpzq.json",
+        "sha256": "5ccd59550546ed679697cee0ddbf93c09349da5b4f219ccbca01da618df947d6",
+        "count": 47,
+        "revision": "2fbacc878c3fda44749442867b76737f7d480165",
+        "input_sha256": "648b7cac134d1e806acc048d6028fcf37dccb0c3f8030a53e1cfe45dc5221d85",
+        "source": "https://github.com/liangqis/Chinese-minglixue/blob/2fbacc878c3fda44749442867b76737f7d480165/子平真诠/full-text.md"
+      }
+    ]
+  }
+}
