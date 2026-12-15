@@ -14,6 +14,7 @@ from .classics import (
     find_chart_references,
     compare_classics,
     explain_bazi_term,
+    lookup_tiaohou,
 )
 from .engine import pinyin, _ten_god
 
@@ -126,6 +127,7 @@ mcp.tool()(search_classics)
 mcp.tool()(read_chapter)
 mcp.tool()(compare_classics)
 mcp.tool()(explain_bazi_term)
+mcp.tool()(lookup_tiaohou)
 mcp.tool()(find_chart_references)
 mcp.tool()(read_passage)
 mcp.tool()(list_classics)

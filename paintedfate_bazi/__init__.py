@@ -9,6 +9,7 @@ from .classics import (
     find_chart_references,
     compare_classics,
     explain_bazi_term,
+    lookup_tiaohou,
 )
 
 __all__ = [
@@ -24,4 +25,5 @@ __all__ = [
     "find_chart_references",
     "compare_classics",
     "explain_bazi_term",
+    "lookup_tiaohou",
 ]

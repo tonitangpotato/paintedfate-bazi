@@ -77,6 +77,7 @@ class TestMCP(unittest.IsolatedAsyncioTestCase):
                 ),
                 "compare_classics": ({"query": "月令"}, "滴天髓"),
                 "explain_bazi_term": ({"term": "偏官"}, "Seven Killings"),
+                "lookup_tiaohou": ({"day_stem": "癸", "month_branch": "辰"}, "谷雨后"),
                 "read_chapter": ({"chapter": 17}, "月令論"),
             }
             self.assertEqual(
