@@ -2,20 +2,20 @@
 
 <!-- mcp-name: io.github.tonitangpotato/paintedfate-bazi -->
 
-An offline Chinese Four Pillars calculator, a five-book Chinese classics index, and a local MCP server with fourteen tools. Python 3.11+.
+An offline Chinese Four Pillars calculator, a five-book Chinese classics index, and a local MCP server with fifteen tools. Python 3.11+.
 
 [Try the ink landscape chart](https://paintedfate.com/) · [Explore all 60 day pillars](https://paintedfate.com/day-pillar) · [Check seven boundary cases](https://paintedfate.com/bazi-calculator-test-cases)
 
 ## Quick start
 
-With [uv](https://docs.astral.sh/uv/) and Git installed, add this entry to your MCP client. It runs the tested 0.6.0 source revision directly from GitHub. The first launch downloads dependencies.
+With [uv](https://docs.astral.sh/uv/) and Git installed, add this entry to your MCP client. It runs the tested 0.7.0 source revision directly from GitHub. The first launch downloads dependencies.
 
 ```json
 {
   "mcpServers": {
     "paintedfate-bazi": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@8ec4a70beb33bce8cb0c0b5d842f4cd5dababe46", "paintedfate-bazi"]
+      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@cea20cd304a4931572bd10b932b00605af3c688f", "paintedfate-bazi"]
     }
   }
 }
@@ -72,6 +72,23 @@ Set the command to the installed executable in your virtual environment. No serv
 | compare_topics | {"query":"伤官见官"} | Compare a general warning with a climate exception using bilingual notes and original passages |
 | list_bazi_terms | {} | Browse bilingual term names and categories |
 | explore_bazi | {"term":"Traveling Horse"} | Read the original text and follow related terms |
+| find_question_references | {"question":"今年适合跳槽吗？","pillars":["庚午","戊寅","壬子"],"solar_year":2026} | Up to three passages with explicit, chart or timing matches |
+
+## From everyday questions to the sources
+
+```python
+from paintedfate_bazi import find_question_references
+
+hits = find_question_references(
+    "Should I change jobs this year?",
+    ["庚午", "戊寅", "壬子"],  # Year, month, day. Omit unknown hours.
+    solar_year=2026, current_decade="甲戌",
+)
+for hit in hits:
+    print(hit["locator"], hit["match"], hit.get("reason_en", hit["name_en"]))
+```
+
+The reader can inspect the chart feature that led to each suggested passage. This local phrase matcher covers common questions about career changes, income, study, moving, relationships and family. It does not predict an outcome. Explicit mentions may be negated. Contextual suggestions can miss nuanced wording. Supply the current Li Chun year and luck pillar only when known. A year comparison does not select one side of the comparison.
 
 ## Explore the reading graph
 
@@ -152,6 +169,8 @@ Book IDs are dts, qtbj, yhzp, smth and zpzq. You can also supply the Chinese tit
 本地计算四柱、日主、藏干、十神、五行、纳音和大运，可独立使用 Python，也可通过 MCP 查询。出生地用 IANA 时区，东经为正。提供经度后按真太阳时取日、时柱，年、月柱按节气交接瞬间计算。默认子初换日，可切换到午夜换日。时辰不详时只排三柱，临近交节请留意不确定性。
 
 [按日干、月支查《穷通宝鉴》](https://paintedfate.com/static/classics.html?lang=zh#qtbj)，也可以离线调用 `lookup_tiaohou("癸", "辰")`。以节气月为准。原文在清明后和谷雨后分别论述，查询保留两种说法。遇到合论、特定条件、仅有季节总论或缺文时，结果会标明范围。
+
+[问津亭](https://paintedfate.com/ask?lang=zh)与本地工具 `find_question_references` 共用选文规则。输入「今年适合跳槽吗」及三柱或四柱，可查相关古籍、选文理由与具体段号。当前立春年和大运干支可选。最多返回三条，区分提问明示、盘中线索和岁运资料。命理资料供文化阅读，不代替实际决策。
 
 [命理词条](https://paintedfate.com/static/classics.html?lang=zh#graph)收录十神、格局、神煞、地支关系、岁运和取法六类。查 `explore_bazi("驿马")` 可读《三命通会》原段，并沿“延伸阅读”查看三合。图谱中的连接仅供查阅。
 
