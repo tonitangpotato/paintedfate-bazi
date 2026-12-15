@@ -231,3 +231,47 @@ def compare_classics(query: str, per_book: int = 1) -> list[dict]:
         )
         for key, b in _catalog().items()
     ]
+
+
+# Modern explanations. The associated passages illustrate historical usage.
+_TERMS = {
+    "bijian": ("比肩", "Friend", "与日主同五行", "shares an element with", "06:2"),
+    "jiecai": ("劫财", "Rob Wealth", "与日主同五行", "shares an element with", "08:3"),
+    "shishen": ("食神", "Eating God", "日主所生", "is produced by", "37:1"),
+    "shangguan": ("伤官", "Hurting Officer", "日主所生", "is produced by", "41:1"),
+    "piancai": ("偏财", "Indirect Wealth", "日主所克", "is controlled by", "33:1"),
+    "zhengcai": ("正财", "Direct Wealth", "日主所克", "is controlled by", "33:1"),
+    "qisha": ("七杀", "Seven Killings", "克日主", "controls", "39:1"),
+    "zhengguan": ("正官", "Direct Officer", "克日主", "controls", "31:1"),
+    "pianyin": ("偏印", "Indirect Resource", "生助日主", "produces", "35:1"),
+    "zhengyin": ("正印", "Direct Resource", "生助日主", "produces", "35:1"),
+}
+
+
+def explain_bazi_term(term: str, day_stem: str = "甲") -> dict:
+    """Explain a Ten Gods key or name in Chinese and English, with a calculated example and related historical passage."""
+    from .engine import STEMS, STEM_INFO, _ten_god
+
+    if day_stem not in tuple(STEMS):
+        raise ValueError("Expected one Chinese day stem")
+    name = _norm(term.strip()).casefold()
+    name = {"七煞": "七杀", "偏官": "七杀"}.get(name, name)
+    for key, (zh, en, relation, english, ref) in _TERMS.items():
+        if name not in (key, zh, en.casefold()):
+            continue
+        other = next(s for s in STEMS if _ten_god(day_stem, s) == key)
+        same = STEM_INFO[day_stem][1] == STEM_INFO[other][1]
+        polarity = "同" if same else "异"
+        locator = "zpzq:" + ref
+        return dict(
+            key=key,
+            name_zh=zh,
+            name_en=en,
+            explanation_zh=f"{relation}，与日主阴阳相{polarity}。以{day_stem}为日主，{other}是{zh}。",
+            explanation_en=f"The other stem {english} the Day Master. Its polarity is the {'same' if same else 'opposite'}. For {day_stem}, {other} is {en}.",
+            day_stem=day_stem,
+            other_stem=other,
+            locator=locator,
+            related_passage=read_passage(locator),
+        )
+    raise ValueError("Expected a Ten Gods key, Chinese name, or English name")

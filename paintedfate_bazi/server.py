@@ -13,6 +13,7 @@ from .classics import (
     read_passage,
     find_chart_references,
     compare_classics,
+    explain_bazi_term,
 )
 from .engine import pinyin, _ten_god
 
@@ -124,6 +125,7 @@ def analyze_pillars(pillars: list[str]) -> dict:
 mcp.tool()(search_classics)
 mcp.tool()(read_chapter)
 mcp.tool()(compare_classics)
+mcp.tool()(explain_bazi_term)
 mcp.tool()(find_chart_references)
 mcp.tool()(read_passage)
 mcp.tool()(list_classics)

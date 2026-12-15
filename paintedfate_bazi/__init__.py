@@ -8,6 +8,7 @@ from .classics import (
     read_passage,
     find_chart_references,
     compare_classics,
+    explain_bazi_term,
 )
 
 __all__ = [
@@ -22,4 +23,5 @@ __all__ = [
     "read_passage",
     "find_chart_references",
     "compare_classics",
+    "explain_bazi_term",
 ]
