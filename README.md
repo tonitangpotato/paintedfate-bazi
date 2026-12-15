@@ -2,20 +2,20 @@
 
 <!-- mcp-name: io.github.tonitangpotato/paintedfate-bazi -->
 
-An offline Chinese Four Pillars calculator, a five-book Chinese classics index, and a local MCP server with twelve tools. Python 3.11+.
+An offline Chinese Four Pillars calculator, a five-book Chinese classics index, and a local MCP server with fourteen tools. Python 3.11+.
 
 [Try the ink landscape chart](https://paintedfate.com/) · [Explore all 60 day pillars](https://paintedfate.com/day-pillar) · [Check seven boundary cases](https://paintedfate.com/bazi-calculator-test-cases)
 
 ## Quick start
 
-With [uv](https://docs.astral.sh/uv/) and Git installed, add this entry to your MCP client. It runs the tested 0.5.0 source revision directly from GitHub. The first launch downloads dependencies.
+With [uv](https://docs.astral.sh/uv/) and Git installed, add this entry to your MCP client. It runs the tested 0.6.0 source revision directly from GitHub. The first launch downloads dependencies.
 
 ```json
 {
   "mcpServers": {
     "paintedfate-bazi": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@e161a608b32c00eab052e2078c07118b0063708a", "paintedfate-bazi"]
+      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@8ec4a70beb33bce8cb0c0b5d842f4cd5dababe46", "paintedfate-bazi"]
     }
   }
 }
@@ -70,6 +70,25 @@ Set the command to the installed executable in your virtual environment. No serv
 | lookup_tiaohou | {"day_stem":"癸","month_branch":"辰"} | Original monthly passage with solar-term conditions, edition, locator and scope |
 | search_topics | {"query":"Seven Killings"} | Retrieve Chinese passages for recognized concepts and aliases |
 | compare_topics | {"query":"伤官见官"} | Compare a general warning with a climate exception using bilingual notes and original passages |
+| list_bazi_terms | {} | Browse bilingual term names and categories |
+| explore_bazi | {"term":"Traveling Horse"} | Read the original text and follow related terms |
+
+## Explore the reading graph
+
+[Browse the 30 terms](https://paintedfate.com/static/classics.html?lang=en#graph). The 37 links suggest comparisons and further reading. They do not infer a feature of any particular chart.
+
+```python
+from paintedfate_bazi import explore_bazi
+from paintedfate_bazi.graph import mentioned_terms
+
+for term in mentioned_terms("How are Seven Killings and the Luck Decade related?"):
+    node = explore_bazi(term)
+    print(node["name_en"], node["editorial_en"])
+    print(node["locator"], node["passage"]["source"])
+    print([edge["name_en"] for edge in node["related"]])
+```
+
+Each node has a bilingual reading note and a checked source paragraph. A mention may be a question or a negation. The matcher recognizes explicit names and aliases only. Historical character judgments in the transcriptions reflect their sources.
 
 ## Compare the classics
 
@@ -133,6 +152,8 @@ Book IDs are dts, qtbj, yhzp, smth and zpzq. You can also supply the Chinese tit
 本地计算四柱、日主、藏干、十神、五行、纳音和大运，可独立使用 Python，也可通过 MCP 查询。出生地用 IANA 时区，东经为正。提供经度后按真太阳时取日、时柱，年、月柱按节气交接瞬间计算。默认子初换日，可切换到午夜换日。时辰不详时只排三柱，临近交节请留意不确定性。
 
 [按日干、月支查《穷通宝鉴》](https://paintedfate.com/static/classics.html?lang=zh#qtbj)，也可以离线调用 `lookup_tiaohou("癸", "辰")`。以节气月为准。原文在清明后和谷雨后分别论述，查询保留两种说法。遇到合论、特定条件、仅有季节总论或缺文时，结果会标明范围。
+
+[命理词条](https://paintedfate.com/static/classics.html?lang=zh#graph)收录十神、格局、神煞、地支关系、岁运和取法六类。查 `explore_bazi("驿马")` 可读《三命通会》原段，并沿“延伸阅读”查看三合。图谱中的连接仅供查阅。
 
 [跨书对读](https://paintedfate.com/static/classics.html?lang=zh#topics)收录月令、旺衰、七杀、用神、调候、伤官见官、食神生财、从格八个主题。用 `search_topics` 按概念和异名检索，用 `compare_topics` 查看编者按与各书原文。未识别或同时识别出多个主题时，对读接口不附编者按。
 
