@@ -8,7 +8,20 @@ An offline Chinese Four Pillars calculator, a searchable edition of 42 chapters 
 
 ## Quick start
 
-From this repository, use a clean virtual environment.
+With [uv](https://docs.astral.sh/uv/) and Git installed, add this entry to your MCP client. It runs the tested 0.1.0 source revision directly from GitHub. The first launch downloads dependencies.
+
+```json
+{
+  "mcpServers": {
+    "paintedfate-bazi": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@07b70f30b613234209682bad37bc1ad9676cc2af", "paintedfate-bazi"]
+    }
+  }
+}
+```
+
+For a Python installation, clone this repository and run the following in a clean virtual environment.
 
 ```sh
 python -m pip install .
@@ -28,7 +41,7 @@ print(read_chapter(17)["source"])
 
 In this example the solar year has turned at Lichun while the lunar new year is still ahead. See [the calendar comparison](https://paintedfate.com/zodiac-lichun-chinese-new-year) and [the Ding Chou landscape](https://paintedfate.com/day-pillar/ding-chou).
 
-## Connect a local MCP client
+## Alternative MCP setup for an installed copy
 
 Set the command to the installed executable in your virtual environment. No server account or API key is required. On Windows, point to the executable under Scripts.
 
