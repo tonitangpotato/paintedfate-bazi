@@ -16,6 +16,7 @@ from .classics import (
     explain_bazi_term,
     lookup_tiaohou,
 )
+from .graph import list_bazi_terms, explore_bazi
 from .topics import compare_topics, search_topics
 from .engine import pinyin, _ten_god
 
@@ -129,6 +130,8 @@ mcp.tool()(read_chapter)
 mcp.tool()(compare_classics)
 mcp.tool()(explain_bazi_term)
 mcp.tool()(lookup_tiaohou)
+mcp.tool()(list_bazi_terms)
+mcp.tool()(explore_bazi)
 mcp.tool()(search_topics)
 mcp.tool()(compare_topics)
 mcp.tool()(find_chart_references)

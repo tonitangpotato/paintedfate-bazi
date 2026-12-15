@@ -77,6 +77,8 @@ class TestMCP(unittest.IsolatedAsyncioTestCase):
                 ),
                 "compare_classics": ({"query": "月令"}, "滴天髓"),
                 "explain_bazi_term": ({"term": "偏官"}, "Seven Killings"),
+                "list_bazi_terms": ({}, "Traveling Horse"),
+                "explore_bazi": ({"term": "驿马"}, "smth:03:40"),
                 "search_topics": ({"query": "seasonal strength"}, "zpzq:06:2"),
                 "compare_topics": ({"query": "七煞"}, "yhzp:15:1"),
                 "lookup_tiaohou": ({"day_stem": "癸", "month_branch": "辰"}, "谷雨后"),
