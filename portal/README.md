@@ -1,27 +1,32 @@
-# 问典 · Search the Chinese classics
+[中文](https://github.com/tonitangpotato/paintedfate-bazi/blob/main/portal/README.zh-CN.md) | **[English](https://github.com/tonitangpotato/paintedfate-bazi/blob/main/portal/README.md)**
 
-[直接查七书](https://paintedfate.com/static/classics.html?utm_source=github&utm_medium=referral&utm_campaign=classics_portal&lang=zh) · [English interface](https://paintedfate.com/static/classics.html?utm_source=github&utm_medium=referral&utm_campaign=classics_portal&lang=en) · [对读月令](https://paintedfate.com/static/classics.html?lang=zh#topics)
+# Search the Chinese classics offline
 
-试搜「月令」，打开《滴天髓》的《月令论》，再读《子平真诠》中同一词的上下文。跨书检索按篇目计数，一篇命中多次仍只列一条。简繁匹配保留底本原字。英文界面提供导航与编者说明，古文保留中文。
+[Project overview](../README.md) · [Library](https://paintedfate.com/learn?lang=en&utm_source=github&utm_medium=referral&utm_campaign=classics_portal#classics) · [Search seven books for 月令](https://paintedfate.com/static/classics.html?lang=en&utm_source=github&utm_medium=referral&utm_campaign=classics_portal#search=%E6%9C%88%E4%BB%A4) · [Compare topics](https://paintedfate.com/static/classics.html?lang=en&utm_source=github&utm_medium=referral&utm_campaign=classics_portal#topics)
 
-[在藏经阁浏览七部古籍](https://paintedfate.com/learn?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=classics_portal#classics) · [查「月令」](https://paintedfate.com/static/classics.html?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=classics_portal#search=%E6%9C%88%E4%BB%A4) · [《滴天髓》月令论第 1 段](https://paintedfate.com/classics/dts/17#p1)
+Start with [the opening of Di Tian Sui’s chapter on 月令](https://paintedfate.com/classics/dts/17#p1), then compare the same term in Zi Ping Zhen Quan. Results count chapters, so a chapter with several matches appears once. The reader matches both simplified and traditional characters and preserves the original text. English navigation and notes accompany the Chinese passages.
 
-## 下载后离线查阅 / Build a local reader
+## Build a local reader
 
-Run from a checkout of this repository with Python 3.11 or later. No pip dependencies, login, server or API key. Open the generated file in a browser. Choose a new output name if the file exists.
+From the repository root, run one command below with Python 3.11 or newer. Open the resulting HTML file in your browser. No pip dependencies, account, server or API key are required. Choose a new filename if the output already exists.
 
-在仓库根目录任选一条命令，生成后双击 HTML 文件即可使用。五书版构建全程离线。七书版首次生成时从浮生命书下载九个公开数据文件并核对 SHA-256，生成后同样可离线检索。若网站更新导致校验失败，请先检查新版来源，勿跳过校验。
+**Five books** use the [bundled BaZi collection](../paintedfate_bazi/catalog.json). This build works entirely offline.
 
-~~~sh
+```sh
 python3 portal/build.py -o five.html
+```
+
+**Seven books** add Zi Wei Dou Shu Quan Shu and Zeng Shan Bu Yi. The build downloads nine public files from Painted Fate and checks their SHA-256 digests. If a check fails, verify the edition before rebuilding.
+
+```sh
 python3 portal/build.py --seven -o seven.html
-~~~
+```
 
-The first command uses the five collections in [the package catalog](../paintedfate_bazi/catalog.json). The second adds 紫微斗数全书 and 增删卜易 from the public website. If you have the nine matching files (index.json, zw1–3.json and ly0–4.json), use the following command without network access.
+To build all seven books offline, put matching copies of `index.json`, `zw1.json` through `zw3.json` and `ly0.json` through `ly4.json` in `editions`.
 
-~~~sh
+```sh
 python3 portal/build.py --editions ./editions -o seven.html
-~~~
+```
 
 ## How it works
 
@@ -37,4 +42,4 @@ See [SOURCES.md](../SOURCES.md), [NOTICE](../NOTICE) and [Apache-2.0](../LICENSE
 
 - 紫微斗数全书 comes from Chinese Wikisource contributors ([卷一](https://zh.wikisource.org/w/index.php?oldid=13706661), [卷二](https://zh.wikisource.org/w/index.php?oldid=1963110), [卷三](https://zh.wikisource.org/w/index.php?oldid=2268626)). Local section headings and offsets were added. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - 增删卜易 uses the [殆知阁 transcription](https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/增删卜易.txt). Volume 2, paragraph 454 has a gap. Consult the source before redistributing this additional edition.
-- 电子转录未逐字校勘，编号仅用于查找。引文请按底本复核。项目代码许可不涵盖品牌和画作。
+- Verify quotations against the source editions. Paragraph numbers are navigation aids. The code license does not cover the brand or artwork.
