@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>问典 · 浮生命书</title>
+<meta name="description" content="浮生命书问典收录传统命理典籍。按书名和篇章查阅原文，核对命理解读中引用的出处。Browse classical Chinese texts and check passages cited in your reading.">
+<link rel="canonical" href="https://paintedfate.com/static/classics.html">
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:#f5efdf;color:#203f38;font:17px/1.9 "Songti SC","Noto Serif CJK SC",serif}
+main,nav{width:min(90%,960px);margin:auto}a,button{font:inherit;color:inherit;cursor:pointer;text-underline-offset:5px}nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:15px}nav a{text-decoration:none}
+header{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(#e5e3d3,#f6eed8 61%,#d6daca 89%,#f5efdf);text-align:center}
+header::before,header::after{content:"";position:absolute;bottom:0;left:-13%;width:61%;height:68%;background:radial-gradient(ellipse at bottom,#738f83,transparent 68%);opacity:.72;z-index:-1;mask-image:linear-gradient(black 65%,transparent);-webkit-mask-image:linear-gradient(black 65%,transparent)}
+header::after{left:57%;height:79%;background-position:100% 50%}
+h1,h2,h3,p{margin:0;font-weight:400}h1{margin:14px auto 8px;font:56px/1.3 "Kaiti SC",KaiTi,serif;letter-spacing:.19em}header p{font-size:15px;letter-spacing:.19em;padding-bottom:115px}
+i{display:inline-block;vertical-align:middle;background:#9c3825;transform:rotate(-4deg);color:#fff1d5;font:15px serif;writing-mode:vertical-rl;letter-spacing:.12em;outline:1px solid #f7edcd;outline-offset:-4px;padding:9px 6px}
+#books{display:flex;gap:clamp(6px,2vw,32px);margin:-64px auto 22px;justify-content:center;position:relative}
+#books button{position:relative;display:flex;justify-content:center;width:min(15vw,106px);border:0;box-shadow:3px 6px 8px #55452832,inset 3px 0 #162b2545,inset 6px 0 #e4d6b344;background:linear-gradient(94deg,#15272331,transparent 38%,#d8ccab1f),var(--cloth);padding:12px 2px 29px 7px;transition:transform .35s}
+#books button::after{content:"";position:absolute;bottom:3px;left:3px;right:1px;height:6px;background:repeating-linear-gradient(#c4b69a 0 1px,#eee5ca 1px 3px)}
+#books button[aria-pressed=true]{transform:translateY(-13px)}#books button[aria-pressed=true]::before{content:"";position:absolute;height:23px;width:11px;bottom:-17px;background:#a03423;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+#books span{writing-mode:vertical-rl;letter-spacing:.12em;padding:10px 3px;background:#f4ecd5;color:#263932;font-size:clamp(16px,3.6vw,24px);line-height:1.3;outline:1px solid #7169508c;outline-offset:-3px;height:7.2em}
+article{max-width:750px;margin:0 auto 5em}small{color:#843d29;font-size:15px}h2{font:32px/1.6 KaiTi,serif;display:inline-block;margin-right:14px}article p{margin:10px 0;color:#35453e}#search{display:flex;align-items:center;border-block:1px solid #9b876c60;margin:25px 0 8px;gap:16px;padding:9px 0}input{flex:1;min-width:0;border:0;background:transparent;color:inherit;font:inherit;padding:6px}#count{font-size:14px}details{border-bottom:1px solid #84755b3d}summary{display:flex;align-items:center;cursor:pointer;gap:17px;padding:13px 0;font-size:19px;list-style:none}summary::-webkit-details-marker{display:none}summary small{font:italic 16px Georgia}summary::after{content:"＋";margin-left:auto}details[open] summary::after{content:"－"}details p{white-space:pre-line;margin:0 0 24px;font-size:17px}footer{padding:24px 0 60px;border-top:1px solid #8c81646e;font-size:14px}#source{color:#83432f;font-size:15px}#link{display:block;color:#83432f;font-size:14px}button{background:none;border:0}
+@media(max-width:540px){header p{padding-bottom:102px}header::before{left:-45%;width:96%}header::after{left:55%;width:92%}h1{font-size:43px}h2{font-size:27px}body{font-size:16px}#books{gap:9px}#books button{width:15.5vw}#books span{font-size:18px}article{margin-bottom:36px}}
+@media(prefers-reduced-motion:reduce){#books button{transition:none}}
+#reader label{font-size:15px;cursor:pointer}#scope{accent-color:#994632}#search{margin-top:8px}#chapters p small{display:block;letter-spacing:.08em;color:#91583e;font-size:12px}#chapters p{overflow-wrap:anywhere}.paging{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 12px}.paging button,#chapters>button{padding:10px 0;cursor:pointer;color:#89442e;font:inherit}.paging button:disabled{opacity:.38}mark{background:#ecd29d;color:inherit}summary{overflow-wrap:anywhere}
+#tiaohou{margin:22px 0;padding:16px clamp(12px,4vw,24px);border-block:1px solid #98755070;background:#7e916110}
+#monthTitle{font:24px/1.6 KaiTi,serif}#pickers{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0 12px}
+#pickers label{font-size:15px}#pickers select{display:block;width:100%;font-family:inherit;font-size:17px;padding:6px 8px;background:#faf6eb;border:1px solid #a29575;border-radius:2px;color:#203f38}
+#evidence blockquote{border-left:2px solid #9c3825;margin:10px 0;padding:0 14px;font-size:20px}#evidence p{font-size:16px}#evidence button{border:0;background:none;padding:6px 0;color:#89442e;text-decoration:underline}
+#refText,#topicPanel{border-block:1px solid #9b876c60;margin:18px 0;padding:12px 0;scroll-margin:18px}
+#topicPanel summary{cursor:pointer;font-size:20px}#topicSelect{width:100%;font:inherit;padding:5px 8px;margin:14px 0;background:#faf6eb;color:inherit;border:1px solid #a29575}
+#refText button{background:none;border:none;text-decoration:underline;margin-left:14px}#topicText a{display:inline-block;margin-top:18px}#topicText blockquote,#refText p{border-left:2px solid #9c3825;margin:12px 0;padding-left:16px;max-height:18em;overflow:auto}#topicText a,#refText a,#refText button{color:#89442e;font-size:16px}.refFocus{background:#e9dbac80}
+#termPanel{margin:16px 0;padding:12px 0;border-top:1px solid #9b876c60;scroll-margin:18px}
+#termName{font-size:20px;cursor:pointer}#termSelect{width:100%;font:inherit;border:1px solid #a29575;padding:7px;background:#faf6eb;color:inherit;margin:12px 0}
+#termBody a,#termBody button{display:inline-block;font:inherit;font-size:16px;color:#89442e;background:none;border:0;padding:6px 0;margin-right:16px;text-decoration:underline}
+#termBody div{margin-top:10px;display:flex;align-items:baseline;flex-wrap:wrap}
+#termBody small{margin-right:1em;color:#344e42}
+@supports (-webkit-touch-callout: none){#link, #refText a, #termBody a, #topicText a{font-family: Georgia,"PingFang SC","Apple Symbols",sans-serif}}
+#books{gap:clamp(4px,1.3vw,16px)}
+#books button{min-width:0;flex:1;max-width:106px}
+#books span{height:8.2em;white-space:nowrap}
+#chapters p.full-line{white-space:pre-wrap;overflow-wrap:anywhere}
+#chapters p.full-line a{color:#874632;font-size:.8em}
+@media(max-width:540px){#books button{padding:10px 1px 22px 4px}#books span{font-size:clamp(14px,4vw,18px);padding:8px 2px}}
+#chapters mark{color:#4d3617;background:linear-gradient(176deg,transparent 10%,#d1aa5999 17%,#efd9a2 68%,#bc903b99 86%,transparent 91%);box-shadow:none}
+#chapters .folio{position:relative;border-inline-start:1px solid #a6824e50;padding-inline-start:clamp(8px,2vw,20px)}
+#chapters .folio:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#a27f4510,transparent 9%)}
+</style></head>
+<body><header><nav><a href="https://paintedfate.com/" id="back">‹ 回到画中</a><button id="lang">English</button></nav>
+<h1>问典<i>藏书</i></h1><p id="sub">浮生命书 · 取法有据</p></header>
+<main><section id="books" aria-label="书目"></section>
+<article><section id="refText" hidden></section><h2></h2><small id="kind"></small><p id="about"></p><p id="source"></p>
+<a id="link" target="_blank" rel="noreferrer"></a>
+<section id="tiaohou" hidden aria-labelledby="monthTitle"><h3 id="monthTitle"></h3>
+<div id="pickers"><label><span id="stemLabel"></span><select id="stem"></select></label>
+<label><span id="monthLabel"></span><select id="month"></select></label></div>
+<div id="evidence" aria-live="polite"></div></section>
+<p><a id="starMap" href="https://paintedfate.com/static/stars.html">万象星图</a></p><p><a id="zwBook"></a>　·　<a id="lyBook"></a></p><details id="termPanel"><summary id="termName"></summary><select id="termSelect" aria-labelledby="termName"></select><div id="termBody" aria-live="polite"></div></details>
+<details id="topicPanel"><summary id="topicName"></summary><select id="topicSelect" aria-labelledby="topicName"></select><div id="topicText" aria-live="polite"></div></details>
+<section id="reader"><label><input type="checkbox" id="scope"> <span id="scopeText"></span></label><div id="search"><input type="search" id="word" aria-label="搜索篇名和正文"><span id="count" aria-live="polite"></span></div><div id="chapters"></div></section>
+</article><footer></footer></main>
+<script id="library" type="application/json">__LIBRARY__</script>
+<script>
+// The build step injects only data, never executable JavaScript.
+const library=JSON.parse(document.getElementById('library').textContent);
+const expanded=Boolean(library.editions.index);
+const books=[
+ [
+  "滴天髓",
+  "#344f53",
+  "问典选本 · 42 篇",
+  "从《月令论》读起，看出生时节如何影响判断。也可读《衰旺论》，比较五行的多寡与旺衰。",
+  "沿用问典原编号，部分正文和注文合录。",
+  "Di Tian Sui · 42 sections",
+  "Explore the month of birth in chapter 17 and strength in chapter 12.",
+  "This selection retains the original numbering of this reader. Commentary may be interleaved."
+ ],
+ [
+  "穷通宝鉴",
+  "#806343",
+  "五行与四时 · 45 节",
+  "按日干和四时读调候。乙木生在申月，可从「三秋乙木」一节读起。",
+  "收录维基文库正文选段，未收命例表格。",
+  "Qiong Tong Bao Jian · 45 sections",
+  "Explore the seasons for each Day Master. For Yi wood in Shen month, search for 三秋乙木.",
+  "Prose selections from Wikisource. Example chart tables are omitted."
+ ],
+ [
+  "子平真诠",
+  "#5a6450",
+  "沈氏原文选段 · 47 章",
+  "从《论用神》到《论用神成败救应》，看月令和格局如何联系。",
+  "仅取评注本中标为原文的段落，未收徐注及第 48 章。",
+  "Zi Ping Zhen Quan · 47 chapters",
+  "Start with chapter 8 on the useful god, then chapter 9 on the formation and rescue of a structure.",
+  "Only passages labeled as original text are included. Xu’s commentary and chapter 48 are omitted."
+ ],
+ [
+  "渊海子平",
+  "#73504a",
+  "藏干与格局 · 73 节",
+  "先读《论天干地支暗藏总诀》，再读《论月令》，对照藏干和时节。",
+  "维基文库页面标注未完，底本待考。",
+  "Yuan Hai Zi Ping · 73 sections",
+  "Read the opening verse on hidden stems alongside section 4 on the month branch.",
+  "Wikisource marks this transcription as incomplete and its provenance uncertain."
+ ],
+ [
+  "三命通会",
+  "#344850",
+  "四库全书本 · 12 卷",
+  "可按卷号翻阅，也可以搜「天乙」或「魁罡」，从关键词所在段落读起。",
+  "依底本换行分段，〔圖〕表示图形或图字，请对照原页。",
+  "San Ming Tong Hui · 12 volumes",
+  "Browse the Siku edition by volume or search for 天乙 or 魁罡 to locate a passage.",
+  "Line numbers follow this transcription. Check the source for graphic characters and diagrams marked 〔圖〕."
+ ]
+];
+books.push(
+ ['紫微斗数全书','#414163','紫微斗数 · 三卷','从安身命例查起，或搜索命宫、迁移宫、四化。','维基文库三卷本，保留底本繁简混排。','Zi Wei Dou Shu Quan Shu · 3 volumes','Search for 命宮 or 四化, or open a section below.','Chinese Wikisource contributors · CC BY-SA 4.0'],
+ ['增删卜易','#823f35','六爻 · 序与四卷','可以查用神、世应、动变，或按章查找占例。','殆知阁转录。卷二第 454 段原有缺文。','Zeng Shan Bu Yi · preface and 4 volumes','Search for 用神 or 動變 to find the rules and worked examples.','Dai Zhi Ge transcription · a gap is marked in volume II, passage 454.']
+);
+const $=s=>document.querySelector(s);
+let stored;
+try{stored=localStorage.getItem('bazi.lang')}catch{}
+const url=new URL(location.href);
+const chosen=[url.searchParams.get('lang'),stored].find(x=>x==='zh'||x==='en');
+let en=chosen?chosen==='en':!navigator.language.startsWith('zh'),selected=0;
+const t=(zh,english)=>en?english:zh;
+const ids=['dts','qtbj','zpzq','yhzp','smth','zw','ly'];
+// Character-level search map generated with OpenCC Python 0.1.7
+// (Yichen Huang, https://github.com/yichen0831/opencc-python). See classics/OpenCC-LICENSE.txt.
+const sources={"dts": ["https://zh.wikisource.org/wiki/滴天髓"], "qtbj": ["https://zh.wikisource.org/w/index.php?oldid=2294674"], "yhzp": ["https://zh.wikisource.org/w/index.php?oldid=2593607"], "smth": ["https://zh.wikisource.org/w/index.php?oldid=657365", "https://zh.wikisource.org/w/index.php?oldid=761691", "https://zh.wikisource.org/w/index.php?oldid=657369", "https://zh.wikisource.org/w/index.php?oldid=657371", "https://zh.wikisource.org/w/index.php?oldid=2082207", "https://zh.wikisource.org/w/index.php?oldid=657375", "https://zh.wikisource.org/w/index.php?oldid=2082208", "https://zh.wikisource.org/w/index.php?oldid=761697", "https://zh.wikisource.org/w/index.php?oldid=761700", "https://zh.wikisource.org/w/index.php?oldid=761703", "https://zh.wikisource.org/w/index.php?oldid=761705", "https://zh.wikisource.org/w/index.php?oldid=761707"], "zpzq": ["https://github.com/liangqis/Chinese-minglixue/blob/2fbacc878c3fda44749442867b76737f7d480165/子平真诠/full-text.md"]};
+const variants=library.index.variants;
+const simplify=s=>Array.from(s,c=>variants[c]||c).join('');
+const cache=new Map();
+let generation=0,timer;
+if(!expanded){books.length=5;ids.length=5}
+async function loadBook(i){
+ if(cache.has(i))return cache.get(i);
+ const request=(async()=>{
+  if(i>=5){
+    const load=key=>library.editions[key];
+    const catalog=await load('index');
+    const groups=await Promise.all(Object.keys(catalog).filter(k=>k.startsWith(ids[i])).map(async k=>{
+      const lines=await load(k),meta=catalog[k];
+      if(lines.length!==meta.count)throw Error('incomplete');
+      return meta.heads.map((offset,j)=>{
+        const block=lines.slice(offset,meta.heads[j+1]),title=block[0].trim();
+        return {id:k[2]+'·'+(j+1),book:i,title,key:simplify(title),lines:block,offset,volume:k,source:meta.source,body:simplify(block.join('\n'))};
+      });
+    }));
+    return groups.flat();
+  }
+  const rows=library.books[ids[i]];
+  return rows.map(({id,title,text})=>({id,title,book:i,lines:text.split('\n'),key:simplify(title),body:simplify(text)}));
+ })();
+ cache.set(i,request);
+ try{return await request}catch(err){cache.delete(i);throw err}
+}
+function add(parent,tag,text){
+ const node=document.createElement(tag);
+ if(text!=null)node.textContent=text;
+ parent.append(node);
+ return node;
+}
+function renderLines(row,entry,q,focus=null){
+ const normalized=entry.body.split('\n');
+ const focusIndex=focus??(q?normalized.findIndex(line=>line.includes(q)):-1);
+ let start=Math.max(0,focusIndex);
+ const link=add(row,'a',t('对照来源 ↗','Check source ↗'));
+ if(!entry.volume){
+   const read=add(row,'a',t('　官网读原文 ↗','　Read on Painted Fate ↗'));
+   read.href='https://paintedfate.com/static/classics.html?utm_source=github&utm_medium=referral&utm_campaign=classics_portal&lang='+(en?'en':'zh')+'#ref-'+ids[entry.book]+':'+entry.id+':'+(start+1);
+ }
+ link.href=entry.source||sources[ids[entry.book]][entry.book===4?Number(entry.id)-1:0];
+ link.target='_blank';link.rel='noopener noreferrer';link.style.color='#89442e';
+ const controls=add(row,'div');controls.className='paging';
+ const prev=add(controls,'button',t('‹ 上一段','‹ Previous'));
+ const label=add(controls,'small');
+ const next=add(controls,'button',t('下一段 ›','Next ›'));
+ const block=add(row,'div');block.lang='zh';block.className='folio';
+ const size=20;
+ function page(direction=1){
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   block.getAnimations?.().forEach(a=>a.cancel());
+   block.animate?.([{transform:'perspective(1100px) rotateY('+(-direction*12)+'deg)',opacity:.45},{transform:'none',opacity:1}],
+    {duration:390,easing:'ease-out'});
+  }
+  const end=Math.min(start+size,entry.lines.length);
+  controls.hidden=entry.lines.length<=size;
+  prev.disabled=start===0;next.disabled=end===entry.lines.length;
+  label.textContent=(start+1)+'–'+end+' / '+entry.lines.length;
+  block.replaceChildren();
+  for(let n=start;n<end;n++){
+   const line=entry.lines[n],p=add(block,'p');
+   if(entry.volume){
+     p.className='full-line';
+     const num=entry.offset+n+1;
+     const a=add(p,'a',entry.volume+' · '+num+' ↗　');
+     a.href='https://paintedfate.com/static/scrolls.html?lang='+(en?'en':'zh')+'&book='+ids[entry.book]+'#'+entry.volume+'-'+num;
+   }else add(p,'small',ids[entry.book]+':'+entry.id+':'+(n+1));
+   const at=q?normalized[n].indexOf(q):-1;
+   if(at<0)p.append(line);
+   else{
+    const chars=Array.from(line),pos=Array.from(normalized[n].slice(0,at)).length,len=Array.from(q).length;
+    p.append(chars.slice(0,pos).join(''));
+    add(p,'mark',chars.slice(pos,pos+len).join(''));
+    p.append(chars.slice(pos+len).join(''));
+   }
+  }
+ }
+ prev.onclick=()=>{start=Math.max(0,start-size);page(-1)};
+ next.onclick=()=>{start+=size;page()};
+ start=Math.floor(start/size)*size;
+ page();
+}
+async function search(){
+ clearTimeout(timer);
+ const token=++generation;
+ const q=simplify($('#word').value.trim());
+ const list=$('#chapters'),all=$('#scope').checked&&!!q;
+ list.replaceChildren();
+ $('#count').textContent='…';
+ try{
+  const entries=(await Promise.all((all?ids.map((_,i)=>i):[selected]).map(loadBook))).flat();
+  if(token!==generation)return;
+  list.dataset.query=q;
+  const found=entries.filter(x=>!q||(/^\d+$/.test(q)&&Number(x.id)===Number(q))||x.key.includes(q)||x.body.includes(q));
+  if(q)found.sort((a,b)=>Number(b.key.includes(q))-Number(a.key.includes(q)));
+  $('#count').textContent=found.length+' / '+entries.length;
+  for(const entry of found){
+   const row=add(list,'details'),heading=add(row,'summary');
+   add(heading,'small',entry.id);
+   heading.append((all?books[entry.book][0]+' · ':'')+entry.title);
+   row.ontoggle=()=>{
+    if(row.open&&row.children.length===1)renderLines(row,entry,q);
+   };
+  }
+  if(!found.length)list.textContent=t('未找到相符篇目，试试其他用字或勾选跨书检索。','Try another term or search all books.');
+ }catch(err){
+  if(token!==generation)return;
+  $('#count').textContent='';
+  add(list,'button',t('正文未载入，点此重试','Could not load text. Retry')).onclick=search;
+ }
+}
+let monthToken=0,monthData;
+const stems='甲乙丙丁戊己庚辛壬癸',months='寅卯辰巳午未申酉戌亥子丑';
+function monthPicker(){
+ const panel=$('#tiaohou');
+ panel.hidden=selected!==1;
+ if(panel.hidden){monthToken++;return}
+ $('#monthTitle').textContent=t('按月查调候','Seasonal passages');
+ $('#stemLabel').textContent=t('日干','Day stem');
+ $('#monthLabel').textContent=t('月支','Month branch');
+ for(const [id,letters,roman] of [
+  ['#stem',stems,'Jia Yi Bing Ding Wu Ji Geng Xin Ren Gui'],
+  ['#month',months,'Yin Mao Chen Si Wu Wei Shen You Xu Hai Zi Chou']
+ ]){
+  const select=$(id),prior=select.value;
+  select.replaceChildren(new Option(t('请选择','Select'), ''));
+  Array.from(letters,(c,i)=>select.add(new Option(en?c+' · '+roman.split(' ')[i]:c,c)));
+  select.value=prior;
+  select.onchange=monthResult;
+ }
+ monthResult();
+}
+async function monthResult(){
+ const token=++monthToken,box=$('#evidence'),pair=$('#stem').value+$('#month').value;
+ box.replaceChildren();
+ if(pair.length!==2){
+  add(box,'small',t('从命盘取日柱上字和月柱下字。月支按节气划分。','Use the top character of your day pillar and the bottom character of your month pillar. Months follow solar terms.'));
+  return;
+ }
+ box.textContent=t('查阅中…','Loading…');
+ try{
+  monthData??=Promise.resolve(library.index['tiaohou']);
+  const [index,rows]=await Promise.all([monthData,loadBook(1)]);
+  if(token!==monthToken)return;
+  const hit=index[pair],entry=rows.find(r=>r.id===hit.chapter);
+  box.replaceChildren();
+  const names={month:['单月','Month'],joint:['两月合论','Joint months'],conditional:['特定情形','Conditional'],season:['季节总论','Season only'],missing:['缺少月文','No monthly passage']};
+  add(box,'small',entry.title+' · '+t(...names[hit.scope]));
+  if(hit.locator){
+   const line=entry.lines[Number(hit.locator.split(':')[2])-1];
+   const quote=Array.from(line).slice(hit.start,hit.start+hit.length).join('');
+   add(box,'blockquote',quote).lang='zh';
+   add(box,'p',t(hit.note_zh,hit.note_en));
+   const details=add(box,'details');
+   add(details,'summary',t('读整段','Full passage')+' · '+hit.locator);
+   add(details,'p',line).lang='zh';
+  }else{
+   add(box,'p',t(hit.note_zh,hit.note_en));
+  }
+  const jump=add(box,'button',t('查看全篇','Read section')+' · '+entry.title+' ↓');
+  jump.onclick=async()=>{
+   $('#scope').checked=false;$('#word').value=entry.title;
+   await search();
+   if(token!==monthToken)return;
+   const row=$('#chapters details');
+   if(row){row.open=true;row.scrollIntoView({block:'start'})}
+  };
+ }catch(err){
+  if(token!==monthToken)return;
+  monthData=null;box.replaceChildren();
+  add(box,'button',t('未载入，点击重试','Retry loading')).onclick=monthResult;
+ }
+}
+
+const refPattern=/^(dts|qtbj|zpzq|yhzp|smth):(\d{2}):(\d{1,6})$/;
+async function evidenceAt(locator){
+ const [,id,chapter,number]=refPattern.exec(locator);
+ const entry=(await loadBook(ids.indexOf(id))).find(r=>r.id===chapter);
+ const text=entry?.lines[Number(number)-1];
+ if(!text)throw Error('Unknown locator');
+ return {entry,text};
+}
+let topics,topicRun=0;
+async function topicView(){
+ const token=++topicRun;
+ const panel=$('#topicPanel'),out=$('#topicText'),pick=$('#topicSelect');
+ $('#topicName').textContent=t('跨书对读','Compare the classics');
+ if(!panel.open)return;
+ try{
+  topics??=Promise.resolve(library.index['reading-topics']);
+  const data=await topics;
+  if(token!==topicRun)return;
+  const index=Number(pick.value)||0;
+  pick.replaceChildren(...data.map((r,i)=>new Option(t(r.zh,r.en),i)));
+  pick.value=String(index);
+  const item=data[index];
+  out.textContent=t('查阅中…','Loading…');
+  const refs=await Promise.all(item.locators.map(evidenceAt));
+  if(token!==topicRun)return;
+  out.replaceChildren();
+  add(out,'small',t('编者按','Editorial note'));
+  add(out,'p',t(item.note_zh,item.note_en));
+  refs.forEach(({entry,text},i)=>{
+   const link=add(out,'a',books[entry.book][0]+' · '+entry.title+' ↗');
+   link.href='#ref-'+item.locators[i];
+   add(out,'blockquote',text).lang='zh';
+  });
+ }catch(err){
+  if(token!==topicRun)return;
+  topics=null;out.replaceChildren();
+  add(out,'button',t('点击重试','Retry')).onclick=topicView;
+ }
+}
+$('#topicPanel').ontoggle=topicView;
+$('#topicSelect').onchange=topicView;
+let refRun=0;
+async function showReference(){
+ const box=$('#refText'),locator=location.hash.slice(5),token=++refRun;
+ box.hidden=true;
+ if(!location.hash.startsWith('#ref-')||!refPattern.test(locator))return;
+ box.replaceChildren();
+ try{
+  const {entry,text}=await evidenceAt(locator);
+  if(token!==refRun)return;
+  add(box,'small',books[entry.book][0]+' · '+entry.title+' · '+locator);
+  add(box,'p',text).lang='zh';
+  const link=add(box,'a',t('对照底本 ↗','Check edition ↗'));
+  link.href=entry.source||sources[ids[entry.book]][entry.book===4?Number(entry.id)-1:0];
+  link.target='_blank';link.rel='noopener noreferrer';
+  const jump=add(box,'button',t('查看全篇 ↓','Read section ↓'));
+  jump.onclick=async()=>{
+   $('#scope').checked=false;$('#word').value=entry.id;
+   await search();
+   if(token!==refRun)return;
+   const row=$('#chapters details');
+   if(!row)return;
+   row.open=true;
+   if(row.children.length===1)renderLines(row,entry,'',Number(locator.split(':')[2])-1);
+   const target=Array.from(row.querySelectorAll('p')).find(p=>p.firstChild.textContent===locator);
+   if(target)target.classList.add('refFocus');
+   (target||row).scrollIntoView({block:'center'});
+  };
+ }catch(err){
+  if(token!==refRun)return;
+  add(box,'button',t('原文未载入，点击重试','Passage unavailable. Retry')).onclick=showReference;
+ }
+ box.hidden=false;box.scrollIntoView({block:'start'});
+}
+const graphGroups={
+ gods:['十神','Ten Gods'],patterns:['格局','Patterns'],stars:['神煞','Symbolic stars'],
+ branches:['地支关系','Branches'],timing:['岁运','Cycles'],principles:['取法','Principles']
+};
+const graphPanel=$('#termPanel'),termPick=$('#termSelect'),termBody=$('#termBody');
+let graphRequest,termToken=0;
+function termLabel(node){return t(node.term,node.name_en+' · '+node.term)}
+function termRoute(){
+ if(!location.hash.startsWith('#term-'))return '';
+ try{return decodeURIComponent(location.hash.slice(6))}catch{return ''}
+}
+async function termView(){
+ const token=++termToken;
+ $('#termName').textContent=t('命理词条','Explore BaZi terms');
+ if(!graphPanel.open)return;
+ try{
+  graphRequest??=Promise.resolve(library.index['reading-graph']);
+  const nodes=await graphRequest;
+  if(token!==termToken)return;
+  const name=termRoute()||termPick.value||'大运';
+  const node=nodes.find(n=>n.term===name);
+  termPick.replaceChildren();termBody.replaceChildren();
+  for(const [category,labels] of Object.entries(graphGroups)){
+   const group=add(termPick,'optgroup');group.label=t(...labels);
+   for(const n of nodes.filter(n=>n.category===category))group.append(new Option(termLabel(n),n.term));
+  }
+  termPick.value=name;
+  if(!node){termBody.textContent=t('未收此词，请从目录选择。','Unknown term. Choose a term from the list.');return}
+  add(termBody,'p',t(node.editorial_zh,node.editorial_en));
+  const link=add(termBody,'a',node.book+' · '+node.locator+' ↗');
+  link.href='#ref-'+node.locator;
+  if(node.comparison_topic){
+   const cross=add(termBody,'button',t('跨书对读','Compare passages'));
+   cross.onclick=async()=>{
+    $('#topicPanel').open=true;
+    await topicView();
+    const data=await topics;
+    if(!data)return;
+    const i=data.findIndex(r=>r.zh===node.comparison_topic);
+    if(i<0)return;
+    $('#topicSelect').value=String(i);
+    await topicView();
+    $('#topicPanel').scrollIntoView({block:'start'});
+   };
+  }
+  for(const [rel,labels] of [['contrast',['对照','Compare']],['read_with',['延伸阅读','Read with']]]){
+   const edges=node.related.filter(e=>e.relation===rel);
+   if(!edges.length)continue;
+   const group=add(termBody,'div');add(group,'small',t(...labels));
+   for(const edge of edges){
+    const a=add(group,'a',termLabel(edge));
+    a.href='#term-'+encodeURIComponent(edge.term);
+   }
+  }
+ }catch(err){
+  if(token!==termToken)return;
+  graphRequest=null;termBody.replaceChildren();
+  add(termBody,'button',t('点击重试','Retry')).onclick=termView;
+ }
+}
+graphPanel.ontoggle=termView;
+termPick.onchange=()=>{location.hash='term-'+encodeURIComponent(termPick.value)};
+
+function routeBook(){
+ const match=location.hash.startsWith('#ref-')&&refPattern.exec(location.hash.slice(5));
+ const book=match?ids.indexOf(match[1]):Math.max(0,ids.indexOf(location.hash.slice(1)));
+ graphPanel.open=location.hash==='#graph'||!!termRoute();
+ $('#topicPanel').open=location.hash==='#topics';
+ $('#word').value='';
+ $('#scope').checked=true;
+ show(book);
+ if(location.hash==='#topics')$('#topicPanel').scrollIntoView();
+ if(graphPanel.open)graphPanel.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',routeBook);
+
+function show(i){
+ $('#starMap').textContent=t('万象星图 · 星轨与术语 ↗','Celestial atlas ↗');$('#starMap').href='https://paintedfate.com/static/stars.html?lang='+(en?'en':'zh');
+ $('#zwBook').textContent=t('紫微斗数全书 · 三卷','Zi Wei Dou Shu · 3 volumes');
+ $('#lyBook').textContent=t('增删卜易 · 四卷','Zeng Shan Bu Yi · 4 volumes');
+ for(const key of ['zw','ly'])$('#'+key+'Book').href='https://paintedfate.com/static/scrolls.html?book='+key+'&lang='+(en?'en':'zh');
+ selected=i;const b=books[i];
+ document.documentElement.lang=en?'en':'zh';
+ $('#lang').textContent=t('English','中文');$('#back').textContent=t('浮生命书 · 免费排盘 ↗','Painted Fate · Free chart ↗');$('#back').href='https://paintedfate.com/?utm_source=github&utm_medium=referral&utm_campaign=classics_portal&lang='+(en?'en':'zh')+'#birthDetails';
+ document.title=t('问典 · 浮生命书','Sources · Painted Fate');
+ $('h1').firstChild.textContent=t('问典','Sources');
+ $('h1 i').hidden=en;
+ $('#books').setAttribute('aria-label',t('书目','Books'));
+ $('#sub').textContent=t('浮生命书 · 取法有据','Sources of the reading');
+ [...$('#books').children].forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)));
+ $('h2').textContent=b[0];$('#kind').textContent=b[en?5:2];$('#about').textContent=b[en?6:3];$('#source').textContent=b[en?7:4];
+ $('#scopeText').textContent=t('跨书检索','Search all books');
+ $('#word').setAttribute('aria-label',t('搜索篇名和正文','Search titles and passages'));
+ $('#link').href='https://github.com/tonitangpotato/paintedfate-bazi/blob/8ec4a70beb33bce8cb0c0b5d842f4cd5dababe46/SOURCES.md';
+ $('#link').textContent=t('查看底本与许可 ↗','Sources and licenses ↗');
+ if(i>=5){
+   $('#link').href='https://paintedfate.com/static/scrolls.html?lang='+(en?'en':'zh')+'&book='+ids[i];
+   $('#link').textContent=t('展开全卷与底本说明 ›','Full text and edition details ›');
+ }
+ $('#word').placeholder=t('搜篇名、篇号或原文','Title, number or Chinese text');
+ $('footer').textContent=t('所收各书均为电子转录，未逐字校勘。维基文库贡献者整理的转录依 CC BY-SA 4.0 共享。《子平真诠》选用公版原文。原五书沿用 0.6.0 编号，新两书按卷定位。','Unverified Chinese transcriptions. Wikisource contributors, CC BY-SA 4.0. Zi Ping Zhen Quan contains selected public-domain passages. Locators refer to Painted Fate 0.6.0.');
+ const license=add($('footer'),'span',' · OpenCC (Apache 2.0)');
+ 
+ const live=add($('footer'),'a',t(' · 在线查七书 ↗',' · Search seven books online ↗'));
+ live.href='https://paintedfate.com/static/classics.html?utm_source=github&utm_medium=referral&utm_campaign=classics_portal&lang='+(en?'en':'zh')+'#'+ids[i];
+ const notices=add($('footer'),'details');
+ add(notices,'summary',t('许可与署名','Licenses and attribution'));
+ add(notices,'p',library.notice).style.whiteSpace='pre-wrap';
+ monthPicker();
+ termView();
+ topicView();
+ showReference();
+ search();
+}
+books.forEach((b,i)=>{const el=document.createElement('button'),label=document.createElement('span');label.textContent=b[0];el.style.setProperty('--cloth',b[1]);el.append(label);el.onclick=()=>{const dest=i?'#'+ids[i]:'';history.replaceState(null,'',location.href.split('#')[0]+dest);if(selected!==i){$('#word').value='';$('#scope').checked=false}show(i)};$('#books').append(el)});
+$('#scope').onchange=search;$('#word').oninput=()=>{clearTimeout(timer);timer=setTimeout(search,100)};$('#lang').onclick=()=>{en=!en;
+ const lang=en?'en':'zh';
+ try{localStorage.setItem('bazi.lang',lang)}catch{}
+ if(location.protocol!=='file:'){url.hash=location.hash;url.searchParams.set('lang',lang);history.replaceState(null,'',url)}
+ show(selected)};
+
+routeBook();
+</script></body></html>
+
