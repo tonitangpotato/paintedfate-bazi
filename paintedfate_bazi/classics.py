@@ -93,6 +93,11 @@ def _chapter(key, n):
     raise ValueError("Unknown chapter. Use list_classics for chapter ranges.")
 
 
+def _reader_url(key, row, paragraph):
+    """Build a public citation from edition coordinates only, entirely offline."""
+    return f"https://paintedfate.com/classics/{key}/{row['id']}#p{paragraph}"
+
+
 def read_chapter(
     chapter: int, book: str = "dts", start: int = 1, paragraphs: int | None = None
 ) -> dict:
@@ -115,6 +120,7 @@ def read_chapter(
     return dict(
         **_meta(key, src, row),
         text="\n".join(selected),
+        reader_url=_reader_url(key, row, start),
         start=start,
         end=end,
         total_paragraphs=len(lines),
@@ -144,6 +150,7 @@ def _hit(key, src, row, n, line, offset, where):
     start = max(0, offset - 45)
     return dict(
         **_meta(key, src, row),
+        reader_url=_reader_url(key, row, n),
         paragraph=n,
         locator=f"{key}:{row['id']}:{n}",
         matched_in=where,
