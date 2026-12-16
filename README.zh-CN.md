@@ -23,11 +23,39 @@ Python 包和 [15 个 MCP 工具](https://glama.ai/mcp/servers/tonitangpotato/pa
   "mcpServers": {
     "paintedfate-bazi": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@ef3e4420be73ab1d8ff731cf34c83a549091ee7d", "paintedfate-bazi"]
+      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@63d1eff02a1be12c01de2f64c9eb4cd24c57e030", "paintedfate-bazi"]
     }
   }
 }
 ```
+
+### 在不同客户端接入
+
+以下是本地 stdio 接入方式。选择你正在用的客户端即可。官网 [paintedfate.com](https://paintedfate.com/) 是项目主页，不能作为远程 MCP 地址。
+
+**Claude Code**
+
+```sh
+claude mcp add --transport stdio paintedfate-bazi -- uvx --from git+https://github.com/tonitangpotato/paintedfate-bazi.git@63d1eff02a1be12c01de2f64c9eb4cd24c57e030 paintedfate-bazi
+claude mcp get paintedfate-bazi
+```
+
+**OpenAI Codex CLI**
+
+```sh
+codex mcp add paintedfate-bazi -- uvx --from git+https://github.com/tonitangpotato/paintedfate-bazi.git@63d1eff02a1be12c01de2f64c9eb4cd24c57e030 paintedfate-bazi
+codex mcp list
+```
+
+**Gemini CLI 和 VS Code 中的 GitHub Copilot**
+
+将上方 JSON 的 `paintedfate-bazi` 条目合并到现有 `mcpServers` 中，保留其他配置。[Gemini CLI](https://geminicli.com/docs/tools/mcp-server/) 使用 `settings.json`。[Copilot](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) 可使用工作区根目录的 `.mcp.json`，在该条目中加上 `"type": "stdio"`。
+
+**Claude Desktop 本地扩展**
+
+在下方 Python 安装完成后，运行 `python tools/build_mcpb.py`，在 `dist/` 获得未签名的 MCPB 文件。需支持 UV 的桌面客户端，首次运行会下载依赖。此文件供本地测试，尚未通过目录审核。
+
+连接后可试问「请用 read_passage 查 zpzq:08:1，给我原文和链接」。服务在初始化时声明官网，每项工具的 `_meta` 都包含官网和相关页面。客户端自行决定是否显示这些字段。原始底本与官网段落链接分别见 `source` 和 `reader_url`。
 
 ### 使用 Python
 
