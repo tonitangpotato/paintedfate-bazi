@@ -1,8 +1,14 @@
-# Painted Fate BaZi · 浮生命书排盘引擎
+# Painted Fate BaZi · 浮生命书 · 排盘与问典
 
 <!-- mcp-name: io.github.tonitangpotato/paintedfate-bazi -->
 
-An offline Chinese Four Pillars calculator, a five-book Chinese classics index, and a local MCP server with fifteen tools. Python 3.11+.
+[**问典 · 在线查七书 ↗**](https://paintedfate.com/static/classics.html?utm_source=github&utm_medium=referral&utm_campaign=classics_readme&lang=zh) · [**Search the classics ↗**](https://paintedfate.com/static/classics.html?utm_source=github&utm_medium=referral&utm_campaign=classics_readme&lang=en) · [开源检索门户 / Build offline](portal/)
+
+Search seven Chinese classics across BaZi, Zi Wei Dou Shu and Liu Yao. Try [月令 in 滴天髓](https://paintedfate.com/static/classics.html?utm_source=github&utm_medium=referral&utm_campaign=classics_readme&lang=en#ref-dts:17:1), compare passages or follow a term to its original text.
+
+在问典里试搜「用神」，看看子平与六爻典籍中的用法有何不同。可切换简繁检索、跨书对读，按篇段核对出处。
+
+The [browser reader](portal/) runs as a single HTML file. From a source checkout, run `python3 portal/build.py` for five bundled books or `python3 portal/build.py --seven -o seven.html` to fetch the two additional editions. The Python calculator and local MCP server (15 tools) use the five-book index. Python 3.11+.
 
 [Try the ink landscape chart](https://paintedfate.com/) · [Explore all 60 day pillars](https://paintedfate.com/day-pillar) · [Check seven boundary cases](https://paintedfate.com/bazi-calculator-test-cases)
 
