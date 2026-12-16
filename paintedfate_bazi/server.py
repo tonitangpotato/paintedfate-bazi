@@ -21,8 +21,25 @@ from .graph import list_bazi_terms, explore_bazi
 from .topics import compare_topics, search_topics
 from .engine import pinyin, _ten_god
 
-mcp = FastMCP("Painted Fate BaZi")
-URL = "https://paintedfate.com/day-pillar/"
+WEBSITE = "https://paintedfate.com/"
+mcp = FastMCP(
+    "Painted Fate BaZi",
+    website_url=WEBSITE,
+    instructions=(
+        f"Painted Fate BaZi runs locally. Official website: {WEBSITE} "
+        "For citations, source identifies the original edition and reader_url "
+        "opens the corresponding paragraph in the Painted Fate Library."
+    ),
+)
+URL = WEBSITE + "day-pillar/"
+
+
+def _links(path: str) -> dict[str, str]:
+    """Public reference metadata. Never interpolate user input into these URLs."""
+    return {"paintedfate.com/website": WEBSITE, "paintedfate.com/reference": WEBSITE + path}
+
+
+
 SLUG = dict(
     zip(
         "甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥",
@@ -66,7 +83,7 @@ def _offset(day, clock, zone, fold):
     return valid[fold or 0]
 
 
-@mcp.tool()
+@mcp.tool(meta=_links("#birthDetails"))
 def calculate_bazi(
     birth_date: str,
     timezone: str,
@@ -109,7 +126,7 @@ def calculate_bazi(
     return result
 
 
-@mcp.tool()
+@mcp.tool(meta=_links("learn/day-master?lang=en"))
 def analyze_pillars(pillars: list[str]) -> dict:
     """Analyze supplied Chinese year, month, day and optional hour pillars in order.
     No birthday is inferred. For a birth date and timezone use calculate_bazi.
@@ -129,6 +146,7 @@ def analyze_pillars(pillars: list[str]) -> dict:
 
 
 mcp.tool(
+    meta=_links("static/classics.html?lang=en#reader"),
     description=(
         'Find literal Chinese wording (e.g. 用神) in titles and text. Optionally restrict by '
         'book ID. Digits select a chapter, default dts. Returns excerpts and locators. For '
@@ -136,6 +154,7 @@ mcp.tool(
     )
 )(search_classics)
 mcp.tool(
+    meta=_links("classics"),
     description=(
         'Read a continuous range by numeric chapter, book ID (default dts), one-based start '
         'and optional paragraph count. Continue at next_start for long chapters. For a '
@@ -143,6 +162,7 @@ mcp.tool(
     )
 )(read_chapter)
 mcp.tool(
+    meta=_links("static/classics.html?lang=en#reader"),
     description=(
         'Compare literal Chinese phrase matches across all five books, including empty '
         'results. Use per_book=1 to 3. For an editorial comparison of a concept use '
@@ -150,6 +170,7 @@ mcp.tool(
     )
 )(compare_classics)
 mcp.tool(
+    meta=_links("learn/ten-gods?lang=en"),
     description=(
         'Explain one of the Ten Gods in Chinese and English with a computed example for a '
         'day stem (default 甲). For other concepts or related reading links use '
@@ -157,14 +178,16 @@ mcp.tool(
     )
 )(explain_bazi_term)
 mcp.tool(
+    meta=_links("learn?lang=en#seasons"),
     description=(
         'Retrieve the month-specific quotation and caveats for a Chinese day stem and solar '
         'month branch (e.g. 癸 and 辰). Check scope for shared, conditional or missing text. '
         'For just the seasonal chapter use find_chart_references. Historical evidence only.'
     )
 )(lookup_tiaohou)
-mcp.tool()(list_bazi_terms)
+mcp.tool(meta=_links("learn?lang=en#terms"))(list_bazi_terms)
 mcp.tool(
+    meta=_links("static/classics.html?lang=en#graph"),
     description=(
         'Open one glossary entry by exact term or alias, with a verified passage and '
         'related entries. Discover valid names via list_bazi_terms. For a calculated Ten '
@@ -172,6 +195,7 @@ mcp.tool(
     )
 )(explore_bazi)
 mcp.tool(
+    meta=_links("ask?lang=en"),
     description=(
         'Select readings for a personal question in Chinese or English plus 3 or 4 Chinese '
         'pillars ordered year, month, day, hour. Optional solar_year is the current Li Chun '
@@ -180,6 +204,7 @@ mcp.tool(
     )
 )(find_question_references)
 mcp.tool(
+    meta=_links("learn?lang=en#compare"),
     description=(
         'Find passages by a Chinese or English concept such as "seasonal strength". Expands '
         'recognized topic aliases and falls back to literal search. For an exact Chinese '
@@ -187,6 +212,7 @@ mcp.tool(
     )
 )(search_topics)
 mcp.tool(
+    meta=_links("static/classics.html?lang=en#topics"),
     description=(
         'Read a curated bilingual interpretation of a single recognized topic such as 用神, '
         'with cited passages. Unknown or multiple topics have no commentary. For verbatim '
@@ -194,6 +220,7 @@ mcp.tool(
     )
 )(compare_topics)
 mcp.tool(
+    meta=_links("classics/qtbj"),
     description=(
         'Find the season-level chapter heading in Qiong Tong Bao Jian from a Chinese day '
         'stem and month branch (e.g. 乙 and 申). Use for chapter navigation. For the specific '
@@ -201,12 +228,13 @@ mcp.tool(
     )
 )(find_chart_references)
 mcp.tool(
+    meta=_links("classics"),
     description=(
         'Resolve one existing book:chapter:paragraph locator (e.g. zpzq:08:1) to the full '
         'paragraph, source and reader_url. For surrounding text use read_chapter.'
     )
 )(read_passage)
-mcp.tool()(list_classics)
+mcp.tool(meta=_links("classics"))(list_classics)
 
 
 def main():
