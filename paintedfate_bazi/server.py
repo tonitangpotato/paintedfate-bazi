@@ -111,7 +111,9 @@ def calculate_bazi(
 
 @mcp.tool()
 def analyze_pillars(pillars: list[str]) -> dict:
-    """Read year, month, day and optional hour gan-zhi in Chinese, without inferring a birthday."""
+    """Analyze supplied Chinese year, month, day and optional hour pillars in order.
+    No birthday is inferred. For a birth date and timezone use calculate_bazi.
+    """
     result = _result(chart_from_pillars(pillars))
     for key in [
         "luck_pillars",
@@ -126,18 +128,84 @@ def analyze_pillars(pillars: list[str]) -> dict:
     return result
 
 
-mcp.tool()(search_classics)
-mcp.tool()(read_chapter)
-mcp.tool()(compare_classics)
-mcp.tool()(explain_bazi_term)
-mcp.tool()(lookup_tiaohou)
+mcp.tool(
+    description=(
+        'Find literal Chinese wording (e.g. 用神) in titles and text. Optionally restrict by '
+        'book ID. Digits select a chapter, default dts. Returns excerpts and locators. For '
+        'English concepts use search_topics.'
+    )
+)(search_classics)
+mcp.tool(
+    description=(
+        'Read a continuous range by numeric chapter, book ID (default dts), one-based start '
+        'and optional paragraph count. Continue at next_start for long chapters. For a '
+        'single locator use read_passage.'
+    )
+)(read_chapter)
+mcp.tool(
+    description=(
+        'Compare literal Chinese phrase matches across all five books, including empty '
+        'results. Use per_book=1 to 3. For an editorial comparison of a concept use '
+        'compare_topics.'
+    )
+)(compare_classics)
+mcp.tool(
+    description=(
+        'Explain one of the Ten Gods in Chinese and English with a computed example for a '
+        'day stem (default 甲). For other concepts or related reading links use '
+        'explore_bazi.'
+    )
+)(explain_bazi_term)
+mcp.tool(
+    description=(
+        'Retrieve the month-specific quotation and caveats for a Chinese day stem and solar '
+        'month branch (e.g. 癸 and 辰). Check scope for shared, conditional or missing text. '
+        'For just the seasonal chapter use find_chart_references. Historical evidence only.'
+    )
+)(lookup_tiaohou)
 mcp.tool()(list_bazi_terms)
-mcp.tool()(explore_bazi)
-mcp.tool()(find_question_references)
-mcp.tool()(search_topics)
-mcp.tool()(compare_topics)
-mcp.tool()(find_chart_references)
-mcp.tool()(read_passage)
+mcp.tool(
+    description=(
+        'Open one glossary entry by exact term or alias, with a verified passage and '
+        'related entries. Discover valid names via list_bazi_terms. For a calculated Ten '
+        'Gods example use explain_bazi_term.'
+    )
+)(explore_bazi)
+mcp.tool(
+    description=(
+        'Select readings for a personal question in Chinese or English plus 3 or 4 Chinese '
+        'pillars ordered year, month, day, hour. Optional solar_year is the current Li Chun '
+        'year, current_decade is a known luck pillar. Returns evidence, not a prediction. '
+        'Without pillars use search_topics.'
+    )
+)(find_question_references)
+mcp.tool(
+    description=(
+        'Find passages by a Chinese or English concept such as "seasonal strength". Expands '
+        'recognized topic aliases and falls back to literal search. For an exact Chinese '
+        'quotation use search_classics. For editorial analysis use compare_topics.'
+    )
+)(search_topics)
+mcp.tool(
+    description=(
+        'Read a curated bilingual interpretation of a single recognized topic such as 用神, '
+        'with cited passages. Unknown or multiple topics have no commentary. For verbatim '
+        'matches by book use compare_classics.'
+    )
+)(compare_topics)
+mcp.tool(
+    description=(
+        'Find the season-level chapter heading in Qiong Tong Bao Jian from a Chinese day '
+        'stem and month branch (e.g. 乙 and 申). Use for chapter navigation. For the specific '
+        'month and its textual caveats use lookup_tiaohou.'
+    )
+)(find_chart_references)
+mcp.tool(
+    description=(
+        'Resolve one existing book:chapter:paragraph locator (e.g. zpzq:08:1) to the full '
+        'paragraph, source and reader_url. For surrounding text use read_chapter.'
+    )
+)(read_passage)
 mcp.tool()(list_classics)
 
 

@@ -4,6 +4,8 @@
 
 试搜「月令」，打开《滴天髓》的《月令论》，再读《子平真诠》中同一词的上下文。跨书检索按篇目计数，一篇命中多次仍只列一条。简繁匹配保留底本原字。英文界面提供导航与编者说明，古文保留中文。
 
+[在藏经阁浏览七部古籍](https://paintedfate.com/learn?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=classics_portal#classics) · [查「月令」](https://paintedfate.com/static/classics.html?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=classics_portal#search=%E6%9C%88%E4%BB%A4) · [《滴天髓》月令论第 1 段](https://paintedfate.com/classics/dts/17#p1)
+
 ## 下载后离线查阅 / Build a local reader
 
 Run from a checkout of this repository with Python 3.11 or later. No pip dependencies, login, server or API key. Open the generated file in a browser. Choose a new output name if the file exists.

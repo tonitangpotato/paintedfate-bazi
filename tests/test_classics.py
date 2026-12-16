@@ -23,6 +23,10 @@ class CorpusTests(unittest.TestCase):
                 for i, line in enumerate(row["text"].splitlines(), 1):
                     hit = c.read_passage(f"{key}:{row['id']}:{i}")
                     self.assertEqual(hit["text"], line)
+                    self.assertEqual(
+                        hit["reader_url"],
+                        f"https://paintedfate.com/classics/{key}/{row['id']}#p{i}",
+                    )
                     self.assertTrue(hit["license"] and hit["attribution"])
                     self.assertEqual(hit["revision"], src["revision"])
 
@@ -53,6 +57,7 @@ class CorpusTests(unittest.TestCase):
             self.assertEqual(hits, c.search_classics(variant, 20))
             for hit in hits:
                 passage = c.read_passage(hit["locator"])
+                self.assertEqual(hit["reader_url"], passage["reader_url"])
                 self.assertIn(hit["excerpt"], passage["text"])
                 target = (
                     passage["title"] if hit["matched_in"] == "title" else hit["excerpt"]

@@ -2,28 +2,35 @@
 
 <!-- mcp-name: io.github.tonitangpotato/paintedfate-bazi -->
 
-[**问典 · 在线查七书 ↗**](https://paintedfate.com/static/classics.html?utm_source=github&utm_medium=referral&utm_campaign=classics_readme&lang=zh) · [**Search the classics ↗**](https://paintedfate.com/static/classics.html?utm_source=github&utm_medium=referral&utm_campaign=classics_readme&lang=en) · [开源检索门户 / Build offline](portal/)
+Calculate a **BaZi chart (Four Pillars of Destiny)** locally or search classical Chinese texts and cite a specific paragraph. The Python package and [15 MCP tools on Glama](https://glama.ai/mcp/servers/tonitangpotato/paintedfate-bazi) work with five bundled books. The [offline browser reader](portal/) can also include Zi Wei Dou Shu and Liu Yao for a seven-book collection.
 
-Search seven Chinese classics across BaZi, Zi Wei Dou Shu and Liu Yao. Try [月令 in 滴天髓](https://paintedfate.com/static/classics.html?utm_source=github&utm_medium=referral&utm_campaign=classics_readme&lang=en#ref-dts:17:1), compare passages or follow a term to its original text.
+**Try it in your browser** · [Free BaZi calculator](https://paintedfate.com/?lang=en&utm_source=github&utm_medium=referral&utm_campaign=engine_readme#birthDetails) · [Library](https://paintedfate.com/learn?lang=en&utm_source=github&utm_medium=referral&utm_campaign=engine_readme) · [藏经阁](https://paintedfate.com/learn?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=engine_readme)
 
-在问典里试搜「用神」，看看子平与六爻典籍中的用法有何不同。可切换简繁检索、跨书对读，按篇段核对出处。
+| What you want to do | Local MCP tool | Worked example |
+| --- | --- | --- |
+| Calculate a chart with no birth time | `calculate_bazi` with the time omitted | [Three pillars and date boundaries](https://paintedfate.com/learn/bazi-calculator-without-birth-time?lang=en&utm_source=github&utm_medium=referral&utm_campaign=engine_readme) |
+| Find a Chinese phrase across books | `search_classics` | [搜「用神」 · Search seven books](https://paintedfate.com/static/classics.html?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=classics_readme#search=%E7%94%A8%E7%A5%9E) |
+| Check a citation | `read_passage` with `zpzq:08:1` | [《子平真诠》论用神 · 第 1 段](https://paintedfate.com/classics/zpzq/08#p1) |
+| Compare interpretations of one idea | `compare_topics` | [Useful God in two texts](https://paintedfate.com/learn/compare/useful-god?lang=en&utm_source=github&utm_medium=referral&utm_campaign=classics_readme) |
 
-The [browser reader](portal/) runs as a single HTML file. From a source checkout, run `python3 portal/build.py` for five bundled books or `python3 portal/build.py --seven -o seven.html` to fetch the two additional editions. The Python calculator and local MCP server (15 tools) use the five-book index. Python 3.11+.
+在本地排盘，或从五部八字典籍中找原文。网页版[问典](https://paintedfate.com/static/classics.html?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=classics_readme#reader)可跨七书检索。查看[七书目录](https://paintedfate.com/classics)，或[自行构建离线版](portal/)。
 
-[Try the ink landscape chart](https://paintedfate.com/) · [Explore all 60 day pillars](https://paintedfate.com/day-pillar) · [Check seven boundary cases](https://paintedfate.com/bazi-calculator-test-cases)
+Search results and passage reads include `reader_url` for the paragraph on Painted Fate. The original edition URL, revision and attribution remain available. The server builds these links offline using only the book, chapter and paragraph numbers. Opening a link is optional.
+
+[Explore all 60 day pillars](https://paintedfate.com/day-pillar) · [Check seven boundary cases](https://paintedfate.com/bazi-calculator-test-cases)
 
 [Why one birth time yields three hour pillars · 乌鲁木齐时区复算](docs/urumqi-clock-check.md)
 
 ## Quick start
 
-With [uv](https://docs.astral.sh/uv/) and Git installed, add this entry to your MCP client. It runs the tested 0.7.0 source revision directly from GitHub. The first launch downloads dependencies.
+With [uv](https://docs.astral.sh/uv/) and Git installed, add this entry to your MCP client. It runs the tested 0.7.0 source revision directly from GitHub. The first launch downloads dependencies. Use Python 3.11 or newer.
 
 ```json
 {
   "mcpServers": {
     "paintedfate-bazi": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@cea20cd304a4931572bd10b932b00605af3c688f", "paintedfate-bazi"]
+      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@ef3e4420be73ab1d8ff731cf34c83a549091ee7d", "paintedfate-bazi"]
     }
   }
 }
