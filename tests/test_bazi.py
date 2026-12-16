@@ -92,10 +92,20 @@ class TestMCP(unittest.IsolatedAsyncioTestCase):
                 "lookup_tiaohou": ({"day_stem": "癸", "month_branch": "辰"}, "谷雨后"),
                 "read_chapter": ({"chapter": 17}, "月令論"),
             }
-            self.assertEqual(
-                set(calls), {t.name for t in (await client.list_tools()).tools}
-            )
+            tools = {t.name: t.description for t in (await client.list_tools()).tools}
+            self.assertEqual(set(calls), set(tools))
+            for name, alternative in [
+                ("search_classics", "search_topics"),
+                ("read_passage", "read_chapter"),
+                ("compare_classics", "compare_topics"),
+                ("find_chart_references", "lookup_tiaohou"),
+                ("find_question_references", "search_topics"),
+            ]:
+                self.assertIn(alternative, tools[name])
             for name, (args, expected) in calls.items():
                 output = await client.call_tool(name, args)
                 self.assertFalse(output.isError)
-                self.assertIn(expected, "\n".join(part.text for part in output.content))
+                text = "\n".join(part.text for part in output.content)
+                self.assertIn(expected, text)
+                if name == "read_passage":
+                    self.assertIn("https://paintedfate.com/classics/zpzq/08#p1", text)
