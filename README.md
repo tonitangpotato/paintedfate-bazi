@@ -23,11 +23,39 @@ Install Python 3.11+, Git and [uv](https://docs.astral.sh/uv/). Add this entry t
   "mcpServers": {
     "paintedfate-bazi": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@ef3e4420be73ab1d8ff731cf34c83a549091ee7d", "paintedfate-bazi"]
+      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@63d1eff02a1be12c01de2f64c9eb4cd24c57e030", "paintedfate-bazi"]
     }
   }
 }
 ```
+
+### Choose a local client
+
+These examples launch a local stdio process. [paintedfate.com](https://paintedfate.com/) is the project homepage. It does not serve as a remote MCP endpoint.
+
+**Claude Code**
+
+```sh
+claude mcp add --transport stdio paintedfate-bazi -- uvx --from git+https://github.com/tonitangpotato/paintedfate-bazi.git@63d1eff02a1be12c01de2f64c9eb4cd24c57e030 paintedfate-bazi
+claude mcp get paintedfate-bazi
+```
+
+**OpenAI Codex CLI**
+
+```sh
+codex mcp add paintedfate-bazi -- uvx --from git+https://github.com/tonitangpotato/paintedfate-bazi.git@63d1eff02a1be12c01de2f64c9eb4cd24c57e030 paintedfate-bazi
+codex mcp list
+```
+
+**Gemini CLI and GitHub Copilot in VS Code**
+
+Merge the `paintedfate-bazi` entry above into the existing `mcpServers` object. Keep any other entries. [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/) uses `settings.json`. For [Copilot](https://code.visualstudio.com/docs/agents/reference/mcp-configuration), use the workspace root `.mcp.json` and add `"type": "stdio"` to the server entry.
+
+**Claude Desktop extension**
+
+After the Python installation below, run `python tools/build_mcpb.py` to create an unsigned MCPB file in `dist/`. Use a desktop client with UV support. The first run downloads dependencies. This local test bundle has not been reviewed for directory inclusion.
+
+Try asking “Use read_passage to show zpzq:08:1 with its source and reader link.” The server advertises its homepage during initialization. Each tool includes the official website and a related page in `_meta`. Clients decide whether to display these fields. Look for `source` for the original edition and `reader_url` for the paragraph in context.
 
 ### Use Python
 

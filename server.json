@@ -3,6 +3,7 @@
   "name": "io.github.tonitangpotato/paintedfate-bazi",
   "title": "Painted Fate BaZi",
   "description": "Local Four Pillars calculations and searchable Chinese classical texts with citations.",
+  "websiteUrl": "https://paintedfate.com/",
   "repository": {
     "url": "https://github.com/tonitangpotato/paintedfate-bazi",
     "source": "github"
