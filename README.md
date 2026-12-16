@@ -6,6 +6,8 @@ An offline Chinese Four Pillars calculator, a five-book Chinese classics index, 
 
 [Try the ink landscape chart](https://paintedfate.com/) · [Explore all 60 day pillars](https://paintedfate.com/day-pillar) · [Check seven boundary cases](https://paintedfate.com/bazi-calculator-test-cases)
 
+[Why one birth time yields three hour pillars · 乌鲁木齐时区复算](docs/urumqi-clock-check.md)
+
 ## Quick start
 
 With [uv](https://docs.astral.sh/uv/) and Git installed, add this entry to your MCP client. It runs the tested 0.7.0 source revision directly from GitHub. The first launch downloads dependencies.
