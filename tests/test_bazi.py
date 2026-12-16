@@ -61,7 +61,10 @@ class TestMCP(unittest.IsolatedAsyncioTestCase):
             command=sys.executable, args=["-m", "paintedfate_bazi.server"]
         )
         async with stdio_client(params) as streams, ClientSession(*streams) as client:
-            await client.initialize()
+            init = await client.initialize()
+            website = "https://paintedfate.com/"
+            self.assertEqual(init.serverInfo.websiteUrl, website)
+            self.assertIn(website, init.instructions)
             calls = {
                 "calculate_bazi": (
                     {"birth_date": "1996-02-10", "timezone": "Asia/Shanghai"},
@@ -92,7 +95,11 @@ class TestMCP(unittest.IsolatedAsyncioTestCase):
                 "lookup_tiaohou": ({"day_stem": "癸", "month_branch": "辰"}, "谷雨后"),
                 "read_chapter": ({"chapter": 17}, "月令論"),
             }
-            tools = {t.name: t.description for t in (await client.list_tools()).tools}
+            catalog = (await client.list_tools()).tools
+            for tool in catalog:
+                self.assertEqual(tool.meta["paintedfate.com/website"], website)
+                self.assertTrue(tool.meta["paintedfate.com/reference"].startswith(website))
+            tools = {t.name: t.description for t in catalog}
             self.assertEqual(set(calls), set(tools))
             for name, alternative in [
                 ("search_classics", "search_topics"),
