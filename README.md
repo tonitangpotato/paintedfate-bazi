@@ -2,7 +2,7 @@
 
 # Painted Fate BaZi
 
-[PyPI · 0.7.0](https://pypi.org/project/paintedfate-bazi/0.7.0/) · [MCP Registry](https://registry.modelcontextprotocol.io/?q=paintedfate-bazi)
+[PyPI · 0.8.0](https://pypi.org/project/paintedfate-bazi/0.8.0/) · [MCP Registry](https://registry.modelcontextprotocol.io/?q=paintedfate-bazi)
 
 <!-- mcp-name: io.github.tonitangpotato/paintedfate-bazi -->
 
@@ -12,20 +12,24 @@ Calculate a Four Pillars chart from a birth date, time and place. Or start with 
 
 The Python package and [15 MCP tools](https://glama.ai/mcp/servers/tonitangpotato/paintedfate-bazi) include 10,101 paragraphs across 219 chapters and volumes in five BaZi classics. The web reader and optional seven-book build also cover Zi Wei Dou Shu and Liu Yao.
 
+## Hosted MCP
+
+Choose Streamable HTTP and enter `https://mcp.paintedfate.com/mcp`. This sends tool arguments to Painted Fate. To keep birth data on your device, use the local setup below.
+
 ## Quick start
 
 For a first look, open [the first paragraph of On the Useful God](https://paintedfate.com/classics/zpzq/08#p1), then read [the comparison of two texts](https://paintedfate.com/learn/compare/useful-god?lang=en&utm_source=github&utm_medium=referral&utm_campaign=classics_readme). For local use, choose either setup below.
 
 ### Connect an MCP client
 
-Install Python 3.11+ and [uv](https://docs.astral.sh/uv/). Add this entry to your client. The first launch downloads version 0.7.0 from PyPI and its dependencies. The local server requires no account or API key.
+Install Python 3.11+ and [uv](https://docs.astral.sh/uv/). Add this entry to your client. The first launch downloads version 0.8.0 from PyPI and its dependencies. The local server requires no account or API key.
 
 ```json
 {
   "mcpServers": {
     "paintedfate-bazi": {
       "command": "uvx",
-      "args": ["--from", "paintedfate-bazi==0.7.0", "paintedfate-bazi"]
+      "args": ["--from", "paintedfate-bazi==0.8.0", "paintedfate-bazi"]
     }
   }
 }
@@ -38,14 +42,14 @@ These examples launch a local stdio process. [paintedfate.com](https://paintedfa
 **Claude Code**
 
 ```sh
-claude mcp add --transport stdio paintedfate-bazi -- uvx --from paintedfate-bazi==0.7.0 paintedfate-bazi
+claude mcp add --transport stdio paintedfate-bazi -- uvx --from paintedfate-bazi==0.8.0 paintedfate-bazi
 claude mcp get paintedfate-bazi
 ```
 
 **OpenAI Codex CLI**
 
 ```sh
-codex mcp add paintedfate-bazi -- uvx --from paintedfate-bazi==0.7.0 paintedfate-bazi
+codex mcp add paintedfate-bazi -- uvx --from paintedfate-bazi==0.8.0 paintedfate-bazi
 codex mcp list
 ```
 
@@ -64,7 +68,7 @@ Try asking “Use read_passage to show zpzq:08:1 with its source and reader link
 Install the release in a Python 3.11+ virtual environment.
 
 ```sh
-python -m pip install paintedfate-bazi==0.7.0
+python -m pip install paintedfate-bazi==0.8.0
 ```
 
 To work on the source and run its tests, use a separate virtual environment.
@@ -228,3 +232,11 @@ Of 120 pairs, 104 have a single-month excerpt, four share two-month discussions,
 ## Licensing
 
 Code is licensed under [Apache-2.0](LICENSE). See [edition notes and attribution](SOURCES.md) and [NOTICE](NOTICE) for CC BY-SA 4.0 transcriptions, editorial work and public-domain selections.
+
+### Symbolic stars · 星曜依据
+
+`calculate_bazi` and `analyze_pillars` include `symbolic_stars`. Each star lists year/day branch rules, natal positions and annual matches. Optionally pass `solar_year` (1900–2050) for a Li Chun year. Empty `years` without a selected year means no year was tested. For example, call `analyze_pillars` with `{"pillars":["己巳","丙子","己巳"],"solar_year":2009}`. The Canopy matches the annual branch only. No birth time or life event is inferred.
+
+用 `explore_bazi` 查桃花、驿马和华盖。核验过的摘录见 `star_note`，完整原文可用 `read_passage` 按段号查看。桃花须同时保留咸池篇首的纳音按语，程序只作地支查表。三个单书专题与原有八组跨书对读分列。
+
+Use `search_topics` for candidates, `explore_bazi` for checked excerpts and `compare_topics` for the bilingual note and full passages. These three entries use San Ming Tong Hui alone. A branch match does not establish the extra Na Yin condition for Peach Blossom.

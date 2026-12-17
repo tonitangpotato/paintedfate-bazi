@@ -49,7 +49,11 @@ class TestTopics(unittest.TestCase):
         for topic in t._TOPICS:
             group = t.compare_topics(topic)
             self.assertEqual(group["status"], "matched")
-            self.assertGreaterEqual(len({p["book_id"] for p in group["passages"]}), 2)
+            books = {p["book_id"] for p in group["passages"]}
+            if topic in {"桃花", "驿马", "华盖"}:
+                self.assertEqual(books, {"smth"})
+            else:
+                self.assertGreaterEqual(len(books), 2)
             for h in group["passages"]:
                 self.assertTrue(h["source"] and h["license"])
                 self.assertEqual(t.read_passage(h["locator"])["text"], h["text"])

@@ -2,7 +2,7 @@
 
 # 浮生命书 · 八字排盘与古籍检索
 
-[PyPI · 0.7.0](https://pypi.org/project/paintedfate-bazi/0.7.0/) · [官方 MCP Registry](https://registry.modelcontextprotocol.io/?q=paintedfate-bazi)
+[PyPI · 0.8.0](https://pypi.org/project/paintedfate-bazi/0.8.0/) · [官方 MCP Registry](https://registry.modelcontextprotocol.io/?q=paintedfate-bazi)
 
 <!-- mcp-name: io.github.tonitangpotato/paintedfate-bazi -->
 
@@ -12,20 +12,26 @@
 
 Python 包和 [15 个 MCP 工具](https://glama.ai/mcp/servers/tonitangpotato/paintedfate-bazi)内置五部八字古籍，共 219 篇、10,101 段。网页版和可选的七书离线版还收录《紫微斗数全书》和《增删卜易》。
 
+## 托管 MCP
+
+在客户端选择 Streamable HTTP，填写 `https://mcp.paintedfate.com/mcp`。远程调用会将参数发送至浮生命书。希望出生资料留在本机时，请使用下方本地配置。
+
+桃花（咸池）、驿马和华盖可分别查看原局、大运与流年命中。排盘时可传入 `solar_year` 查询指定年份，问典可查原文与按语。
+
 ## 快速开始
 
 只想读原文？打开[《子平真诠》论用神第 1 段](https://paintedfate.com/classics/zpzq/08#p1)，再看[两部古籍的对读](https://paintedfate.com/learn/compare/useful-god?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=classics_readme)。以下两种本地用法任选其一。
 
 ### 接入 MCP 客户端
 
-安装 Python 3.11 或更高版本和 [uv](https://docs.astral.sh/uv/)，将以下配置加入客户端。首次启动会从 PyPI 下载 0.7.0 及其依赖。本地服务无需账号或 API 密钥。
+安装 Python 3.11 或更高版本和 [uv](https://docs.astral.sh/uv/)，将以下配置加入客户端。首次启动会从 PyPI 下载 0.8.0 及其依赖。本地服务无需账号或 API 密钥。
 
 ```json
 {
   "mcpServers": {
     "paintedfate-bazi": {
       "command": "uvx",
-      "args": ["--from", "paintedfate-bazi==0.7.0", "paintedfate-bazi"]
+      "args": ["--from", "paintedfate-bazi==0.8.0", "paintedfate-bazi"]
     }
   }
 }
@@ -38,14 +44,14 @@ Python 包和 [15 个 MCP 工具](https://glama.ai/mcp/servers/tonitangpotato/pa
 **Claude Code**
 
 ```sh
-claude mcp add --transport stdio paintedfate-bazi -- uvx --from paintedfate-bazi==0.7.0 paintedfate-bazi
+claude mcp add --transport stdio paintedfate-bazi -- uvx --from paintedfate-bazi==0.8.0 paintedfate-bazi
 claude mcp get paintedfate-bazi
 ```
 
 **OpenAI Codex CLI**
 
 ```sh
-codex mcp add paintedfate-bazi -- uvx --from paintedfate-bazi==0.7.0 paintedfate-bazi
+codex mcp add paintedfate-bazi -- uvx --from paintedfate-bazi==0.8.0 paintedfate-bazi
 codex mcp list
 ```
 
@@ -64,7 +70,7 @@ codex mcp list
 在 Python 3.11 或更高版本的虚拟环境中安装。
 
 ```sh
-python -m pip install paintedfate-bazi==0.7.0
+python -m pip install paintedfate-bazi==0.8.0
 ```
 
 如需修改源码或运行测试，在另一个虚拟环境中执行：

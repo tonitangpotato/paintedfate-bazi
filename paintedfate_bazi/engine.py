@@ -236,6 +236,47 @@ def solar_offset_minutes(lon: float, tz_offset_hours: float, d: date) -> int:
     return round((lon - meridian) * 4.0 + equation_of_time_minutes(d))
 
 
+STAR_TRIADS = {
+    frozenset("寅午戌"): {"peach": "卯", "travel": "申", "canopy": "戌"},
+    frozenset("巳酉丑"): {"peach": "午", "travel": "亥", "canopy": "丑"},
+    frozenset("申子辰"): {"peach": "酉", "travel": "寅", "canopy": "辰"},
+    frozenset("亥卯未"): {"peach": "子", "travel": "巳", "canopy": "未"},
+}
+
+STAR_NAMES = {"peach": "桃花", "travel": "驿马", "canopy": "华盖"}
+
+
+def star_rules(pillars):
+    """Chart order within each star, traditional table order across stars."""
+    anchors = [p for p in pillars if p.position in ("year", "day")]
+    for group, targets in STAR_TRIADS.items():
+        for key, branch in targets.items():
+            for anchor in anchors:
+                if anchor.branch in group:
+                    yield key, anchor, branch
+
+
+def star_matches(pillars, target):
+    """A branch lookup only. No Na Yin or biographical inference."""
+    for key, anchor, branch in star_rules(pillars):
+        if target == branch:
+            yield key, anchor
+
+
+def symbolic_stars(pillars, annual=()):
+    """Year/day branch lookup. Never infer a life event or a missing hour."""
+    result = {key: dict(name=name, rules=[], natal=[], years=[])
+              for key, name in STAR_NAMES.items()}
+    for key, anchor, target in star_rules(pillars):
+        result[key]["rules"].append(dict(position=anchor.position, branch=anchor.branch, target=target))
+    annual = list(annual)
+    for entry in result.values():
+        targets = {rule["target"] for rule in entry["rules"]}
+        entry["natal"] = [p.position for p in pillars if p.branch in targets]
+        entry["years"] = [year for year, pair in annual if pair[1] in targets]
+    return result
+
+
 def _ten_god(day_stem: str, other: str) -> str:
     """Return a stable relationship key for another stem relative to the day stem."""
     de, dp = STEM_INFO[day_stem]

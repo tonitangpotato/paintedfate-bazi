@@ -4,7 +4,7 @@ import re
 from hashlib import sha256
 from .classics import _norm, read_passage
 
-GRAPH_VERSION = "reading-paths-1"
+GRAPH_VERSION = "reading-paths-2"
 # (category, English label, aliases, locator, anchor, two editorial reading notes)
 _NODES = {
     "比肩": (
@@ -145,7 +145,7 @@ _NODES = {
     "桃花": (
         "stars",
         "Peach Blossom",
-        "咸池|桃花煞|tao hua",
+        "咸池|桃花煞|tao hua|xian chi",
         "smth:02:234",
         "桃花煞",
         "咸池在这段也称桃花煞。古人的褒贬不能用来评判个人品行。",
@@ -172,7 +172,7 @@ _NODES = {
     "华盖": (
         "stars",
         "Canopy",
-        "华盖星|hua gai",
+        "华盖星|华葢|hua gai",
         "smth:02:231",
         "華葢",
         "此段从三合的末位谈华盖。",
@@ -403,6 +403,13 @@ def explore_bazi(term: str) -> dict:
         or sha256(source["text"].encode()).hexdigest() != _DIGESTS[loc]
     ):
         raise LookupError("Review reading path for " + loc)
+    extra = {}
+    if group == "stars":
+        from .topics import star_note
+        note = star_note(name, loc)
+        if note:
+            extra["star_note"] = note["passages"]
+            zh_note, en_note = note["editorial_zh"], note["editorial_en"]
     links = []
     for kind, pairs in _PATHS.items():
         for pair in pairs:
@@ -422,4 +429,5 @@ def explore_bazi(term: str) -> dict:
         related=links,
         comparison_topic=_COMPARE.get(name),
         version=GRAPH_VERSION,
+        **extra,
     )

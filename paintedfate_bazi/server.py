@@ -19,7 +19,7 @@ from .classics import (
 from .questions import find_question_references
 from .graph import list_bazi_terms, explore_bazi
 from .topics import compare_topics, search_topics
-from .engine import pinyin, _ten_god
+from .engine import LunarUtil, pinyin, _ten_god, symbolic_stars
 
 WEBSITE = "https://paintedfate.com/"
 mcp = FastMCP(
@@ -48,9 +48,25 @@ SLUG = dict(
 )
 
 
-def _result(chart):
+SolarYear = Annotated[int, Field(ge=1900, le=2050, strict=True)]
+
+
+def _result(chart, solar_year):
+    if solar_year is not None and (type(solar_year) is not int or not 1900 <= solar_year <= 2050):
+        raise ValueError("Use a solar year from 1900 through 2050.")
     result = chart.to_dict()
     result.pop("birth")
+    annual = []
+    if solar_year is not None:
+        pair = LunarUtil.JIA_ZI[(solar_year - 4) % 60]
+        annual.append((solar_year, pair))
+        result["selected_solar_year"] = dict(year=solar_year, ganzhi=pair)
+    result["symbolic_stars"] = symbolic_stars(chart.pillars, annual)
+    result["star_scope"] = (
+        "Year and day branch lookup only. Natal positions and optional annual matches "
+        "are distinct. Peach Blossom's additional Na Yin condition is not verified. "
+        "No event is inferred. Use explore_bazi with the star name for reviewed sources."
+    )
     for item in result["pillars"]:
         item["pinyin"] = pinyin(item["ganzhi"])
         item["hidden_ten_gods"] = [
@@ -92,8 +108,10 @@ def calculate_bazi(
     gender: Literal["male", "female"] | None = None,
     late_zi_advances_day: bool = True,
     fold: Literal[0, 1] | None = None,
+    solar_year: SolarYear | None = None,
 ) -> dict:
     """Calculate Four Pillars for local YYYY-MM-DD and optional HH:MM, 1900–2050.
+    Includes natal symbolic stars. Optional solar_year checks one Li Chun year (1900–2050).
     Provide an IANA timezone. East longitude is positive. Omit unknown time for three pillars.
     Longitude enables true solar time. Omit gender to skip directional luck cycles.
     By default the day changes at 23:00. No name or contact details are needed.
@@ -113,7 +131,7 @@ def calculate_bazi(
             tz_offset_hours=offset,
             gender=gender or "male",
             late_zi_advances_day=late_zi_advances_day,
-        )
+        ), solar_year
     )
     if gender is None or clock is None:
         result.pop("luck_pillars")
@@ -127,11 +145,12 @@ def calculate_bazi(
 
 
 @mcp.tool(meta=_links("learn/day-master?lang=en"))
-def analyze_pillars(pillars: list[str]) -> dict:
+def analyze_pillars(pillars: list[str], solar_year: SolarYear | None = None) -> dict:
     """Analyze supplied Chinese year, month, day and optional hour pillars in order.
+    Includes natal symbolic stars. Optional solar_year checks one Li Chun year (1900–2050).
     No birthday is inferred. For a birth date and timezone use calculate_bazi.
     """
-    result = _result(chart_from_pillars(pillars))
+    result = _result(chart_from_pillars(pillars), solar_year)
     for key in [
         "luck_pillars",
         "lunar_zodiac",
@@ -215,7 +234,7 @@ mcp.tool(
     meta=_links("static/classics.html?lang=en#topics"),
     description=(
         'Read a curated bilingual interpretation of a single recognized topic such as 用神, '
-        'with cited passages. Unknown or multiple topics have no commentary. For verbatim '
+        'with cited passages. Peach Blossom, Traveling Horse and Canopy use single-book notes. Unknown or multiple topics have no commentary. For verbatim '
         'matches by book use compare_classics.'
     )
 )(compare_topics)

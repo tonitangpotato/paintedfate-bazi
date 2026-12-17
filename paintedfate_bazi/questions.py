@@ -2,7 +2,7 @@
 
 import re
 from .classics import _TERMS
-from .engine import LunarUtil, _ten_god, chart_from_pillars
+from .engine import STAR_NAMES, star_matches, LunarUtil, _ten_god, chart_from_pillars
 from .graph import _clean, explore_bazi, mentioned_terms
 
 VERSION = "questions-1"
@@ -115,21 +115,10 @@ def _facts(chart, year, decade):
             yield _TERMS[_ten_god(chart.day_master, pair[0])][
                 0
             ], pos, zh + "天干" + pair[0], f"stem {pair[0]} of the {en}"
-        for p in chart.pillars:
-            if p.position not in ("year", "day") or p.position == pos:
-                continue
-            for group, horse, peach in (
-                ("寅午戌", "申", "卯"),
-                ("巳酉丑", "亥", "午"),
-                ("申子辰", "寅", "酉"),
-                ("亥卯未", "巳", "子"),
-            ):
-                if p.branch in group and pair[1] in (horse, peach):
-                    yield ("驿马" if pair[1] == horse else "桃花"), pos, labels[
-                        p.position
-                    ][0] + "地支" + p.branch + "与" + zh + "地支" + pair[
-                        1
-                    ], f"{p.branch} in the {labels[p.position][1]} and {pair[1]} in the {en}"
+        for key, p in star_matches(chart.pillars, pair[1]):
+            yield (STAR_NAMES[key], pos,
+                   labels[p.position][0] + "地支" + p.branch + "与" + zh + "地支" + pair[1],
+                   f"{p.branch} in the {labels[p.position][1]} and {pair[1]} in the {en}")
         for anchor in ("month", "day"):
             if anchor == pos:
                 continue
