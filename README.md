@@ -2,6 +2,8 @@
 
 # Painted Fate BaZi
 
+[PyPI · 0.7.0](https://pypi.org/project/paintedfate-bazi/0.7.0/) · [MCP Registry](https://registry.modelcontextprotocol.io/?q=paintedfate-bazi)
+
 <!-- mcp-name: io.github.tonitangpotato/paintedfate-bazi -->
 
 Calculate a Four Pillars chart from a birth date, time and place. Or start with a phrase such as 用神 (Useful God), find the original paragraph and compare how different authors use it.
@@ -16,14 +18,14 @@ For a first look, open [the first paragraph of On the Useful God](https://painte
 
 ### Connect an MCP client
 
-Install Python 3.11+, Git and [uv](https://docs.astral.sh/uv/). Add this entry to your client. The first launch downloads a pinned GitHub revision and its dependencies. The local server requires no account or API key.
+Install Python 3.11+ and [uv](https://docs.astral.sh/uv/). Add this entry to your client. The first launch downloads version 0.7.0 from PyPI and its dependencies. The local server requires no account or API key.
 
 ```json
 {
   "mcpServers": {
     "paintedfate-bazi": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@63d1eff02a1be12c01de2f64c9eb4cd24c57e030", "paintedfate-bazi"]
+      "args": ["--from", "paintedfate-bazi==0.7.0", "paintedfate-bazi"]
     }
   }
 }
@@ -31,19 +33,19 @@ Install Python 3.11+, Git and [uv](https://docs.astral.sh/uv/). Add this entry t
 
 ### Choose a local client
 
-These examples launch a local stdio process. [paintedfate.com](https://paintedfate.com/) is the project homepage. It does not serve as a remote MCP endpoint.
+These examples launch a local stdio process. [paintedfate.com](https://paintedfate.com/) is the project homepage. The local process handles calculations and searches on your device.
 
 **Claude Code**
 
 ```sh
-claude mcp add --transport stdio paintedfate-bazi -- uvx --from git+https://github.com/tonitangpotato/paintedfate-bazi.git@63d1eff02a1be12c01de2f64c9eb4cd24c57e030 paintedfate-bazi
+claude mcp add --transport stdio paintedfate-bazi -- uvx --from paintedfate-bazi==0.7.0 paintedfate-bazi
 claude mcp get paintedfate-bazi
 ```
 
 **OpenAI Codex CLI**
 
 ```sh
-codex mcp add paintedfate-bazi -- uvx --from git+https://github.com/tonitangpotato/paintedfate-bazi.git@63d1eff02a1be12c01de2f64c9eb4cd24c57e030 paintedfate-bazi
+codex mcp add paintedfate-bazi -- uvx --from paintedfate-bazi==0.7.0 paintedfate-bazi
 codex mcp list
 ```
 
@@ -53,13 +55,19 @@ Merge the `paintedfate-bazi` entry above into the existing `mcpServers` object. 
 
 **Claude Desktop extension**
 
-After the Python installation below, run `python tools/build_mcpb.py` to create an unsigned MCPB file in `dist/`. Use a desktop client with UV support. The first run downloads dependencies. This local test bundle has not been reviewed for directory inclusion.
+From a source checkout, run `python tools/build_mcpb.py` to create an unsigned MCPB file in `dist/`. Use a desktop client with UV support. The first run downloads dependencies. This local test bundle has not been reviewed for directory inclusion.
 
 Try asking “Use read_passage to show zpzq:08:1 with its source and reader link.” The server advertises its homepage during initialization. Each tool includes the official website and a related page in `_meta`. Clients decide whether to display these fields. Look for `source` for the original edition and `reader_url` for the paragraph in context.
 
 ### Use Python
 
-Run these commands in a fresh virtual environment with Python 3.11+.
+Install the release in a Python 3.11+ virtual environment.
+
+```sh
+python -m pip install paintedfate-bazi==0.7.0
+```
+
+To work on the source and run its tests, use a separate virtual environment.
 
 ```sh
 git clone https://github.com/tonitangpotato/paintedfate-bazi.git
