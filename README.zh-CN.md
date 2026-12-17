@@ -2,6 +2,8 @@
 
 # 浮生命书 · 八字排盘与古籍检索
 
+[PyPI · 0.7.0](https://pypi.org/project/paintedfate-bazi/0.7.0/) · [官方 MCP Registry](https://registry.modelcontextprotocol.io/?q=paintedfate-bazi)
+
 <!-- mcp-name: io.github.tonitangpotato/paintedfate-bazi -->
 
 输入出生日期、时间和地点，排出四柱。也可以从一句「八字用神，专求月令」出发，找到《子平真诠》的原段，看看其他古籍如何论述用神。
@@ -16,14 +18,14 @@ Python 包和 [15 个 MCP 工具](https://glama.ai/mcp/servers/tonitangpotato/pa
 
 ### 接入 MCP 客户端
 
-安装 Python 3.11 或更高版本、Git 和 [uv](https://docs.astral.sh/uv/)，将以下配置加入客户端。首次启动会从 GitHub 下载固定版本的源码并安装依赖。本地服务无需账号或 API 密钥。
+安装 Python 3.11 或更高版本和 [uv](https://docs.astral.sh/uv/)，将以下配置加入客户端。首次启动会从 PyPI 下载 0.7.0 及其依赖。本地服务无需账号或 API 密钥。
 
 ```json
 {
   "mcpServers": {
     "paintedfate-bazi": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/tonitangpotato/paintedfate-bazi.git@63d1eff02a1be12c01de2f64c9eb4cd24c57e030", "paintedfate-bazi"]
+      "args": ["--from", "paintedfate-bazi==0.7.0", "paintedfate-bazi"]
     }
   }
 }
@@ -31,19 +33,19 @@ Python 包和 [15 个 MCP 工具](https://glama.ai/mcp/servers/tonitangpotato/pa
 
 ### 在不同客户端接入
 
-以下是本地 stdio 接入方式。选择你正在用的客户端即可。官网 [paintedfate.com](https://paintedfate.com/) 是项目主页，不能作为远程 MCP 地址。
+以下是本地 stdio 接入方式。选择你正在用的客户端即可。官网 [paintedfate.com](https://paintedfate.com/) 是项目主页。这里的计算和检索在本机执行。
 
 **Claude Code**
 
 ```sh
-claude mcp add --transport stdio paintedfate-bazi -- uvx --from git+https://github.com/tonitangpotato/paintedfate-bazi.git@63d1eff02a1be12c01de2f64c9eb4cd24c57e030 paintedfate-bazi
+claude mcp add --transport stdio paintedfate-bazi -- uvx --from paintedfate-bazi==0.7.0 paintedfate-bazi
 claude mcp get paintedfate-bazi
 ```
 
 **OpenAI Codex CLI**
 
 ```sh
-codex mcp add paintedfate-bazi -- uvx --from git+https://github.com/tonitangpotato/paintedfate-bazi.git@63d1eff02a1be12c01de2f64c9eb4cd24c57e030 paintedfate-bazi
+codex mcp add paintedfate-bazi -- uvx --from paintedfate-bazi==0.7.0 paintedfate-bazi
 codex mcp list
 ```
 
@@ -59,7 +61,13 @@ codex mcp list
 
 ### 使用 Python
 
-在虚拟环境中运行以下命令，安装并测试源码。
+在 Python 3.11 或更高版本的虚拟环境中安装。
+
+```sh
+python -m pip install paintedfate-bazi==0.7.0
+```
+
+如需修改源码或运行测试，在另一个虚拟环境中执行：
 
 ```sh
 git clone https://github.com/tonitangpotato/paintedfate-bazi.git
