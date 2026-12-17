@@ -55,7 +55,7 @@ codex mcp list
 
 **Claude Desktop 本地扩展**
 
-在下方 Python 安装完成后，运行 `python tools/build_mcpb.py`，在 `dist/` 获得未签名的 MCPB 文件。需支持 UV 的桌面客户端，首次运行会下载依赖。此文件供本地测试，尚未通过目录审核。
+在下方源码安装完成后，进入仓库根目录，运行 `python tools/build_mcpb.py`，在 `dist/` 获得未签名的 MCPB 文件。需支持 UV 的桌面客户端，首次运行会下载依赖。此文件供本地测试，尚未通过目录审核。
 
 连接后可试问「请用 read_passage 查 zpzq:08:1，给我原文和链接」。服务在初始化时声明官网，每项工具的 `_meta` 都包含官网和相关页面。客户端自行决定是否显示这些字段。原始底本与官网段落链接分别见 `source` 和 `reader_url`。
 
